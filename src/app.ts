@@ -12,7 +12,8 @@ import {
   Star,
   CloudDownload,
   Search,
-  Crosshair,
+  Eye,
+  EyeOff,
   X,
   Hash,
   ChevronRight,
@@ -44,12 +45,11 @@ import {
 import maps from "./content/maps.json";
 import tools from "./content/utilities.json";
 import plans from "./content/tactics.json";
-type Utility = (typeof tools)[number] & {
-  images?: Record<string, string>;
-  aim?: string;
-  stand?: string;
-};
+type Utility = (typeof tools)[number];
 type Plan = (typeof plans)[number];
+type Gear = Plan["roles"][number]["gear"][number];
+const gearInfo = (entry: Gear) =>
+  typeof entry === "string" ? getU(entry) : entry;
 const icons: Record<string, IconNode> = {
   House,
   Bomb,
@@ -64,7 +64,8 @@ const icons: Record<string, IconNode> = {
   Star,
   CloudDownload,
   Search,
-  Crosshair,
+  Eye,
+  EyeOff,
   X,
   Hash,
   ChevronRight,
@@ -239,14 +240,14 @@ const star = (id: string) =>
   );
 const team = (s: string) => `<b class="team ${s}">${s}</b>`;
 function ucard(u: Utility) {
-  return `<article class="ucard">${btn("open:" + u.id, `<div class="preview"><img src="${u.images?.aim ? base + u.images.aim : photo(u.map, u.pic)}" alt=""/>${badge(u.type)}</div><div class="caption"><h3>${u.name}</h3><div>${team(u.side)}${mapOf(u.map).name}<i></i>${u.from}</div></div>`, "full")}${star(u.id)}</article>`;
+  return `<article class="ucard">${btn("open:" + u.id, `<div class="preview"><img src="${base + u.images.aim[u.defaults.aim].src}" alt=""/>${badge(u.type)}</div><div class="caption"><h3>${u.name}</h3><div>${team(u.side)}${mapOf(u.map).name}<i></i>${u.from}</div></div>`, "full")}${star(u.id)}</article>`;
 }
 const kit = (p: Plan) =>
   Object.keys(types)
     .map((k) => {
       const n = p.roles
-        .flatMap((r) => r.gear)
-        .filter((id) => getU(id).type === k).length;
+        .flatMap<Gear>((r) => r.gear)
+        .filter((id) => gearInfo(id).type === k).length;
       return n ? `<span>${badge(k)} × ${n}</span>` : "";
     })
     .join("");
@@ -347,7 +348,7 @@ function dashboard() {
           ["推荐", "收藏", "最近"].map((x) => [x, x]),
           mode,
         ),
-    )}${list.length ? grid(list) : empty(mode === "最近" ? "最近打开的道具会出现在这里" : "点击星标收藏本局道具")}</section><section>${title("战术速查", more("tactics"), "TACTICS")}${stack(eligible().slice(0, 4))}</section></div>`
+    )}${list.length ? grid(list) : empty(mode === "推荐" ? "当前地图或阵营暂无道具" : mode === "最近" ? "最近打开的道具会出现在这里" : "点击星标收藏本局道具")}</section><section>${title("战术速查", more("tactics"), "TACTICS")}${stack(eligible().slice(0, 4))}</section></div>`
   );
 }
 
@@ -522,40 +523,57 @@ function render(keepInput = false) {
     app.innerHTML =
       searchBar() +
       '<div id="body"></div><footer><span>ROUNDKIT &nbsp; / &nbsp; CS2</span>' +
-      btn("about", "示例数据 · 未实测 " + ic("CircleHelp", 14)) +
+      btn("about", "关于与素材来源 " + ic("CircleHelp", 14)) +
       "</footer>";
   $("#body").innerHTML = body();
 }
-function figure(u: Utility, tab: string) {
-  const a = locate(u.map, u.from),
-    b = locate(u.map, u.to);
-  const actual = u.images?.[tab];
-  const src = actual
-    ? base + actual
-    : photo(u.map, tab === "aim" ? u.pic : "radar");
-  const path = `<svg viewBox="0 0 100 100" class="line"><path d="M${a[2]} ${a[3]} L${b[2]} ${b[3]}" stroke="#fff" stroke-width=".6" stroke-dasharray="1.5 1"/></svg>`;
-  const pin = (p: typeof a, hot: boolean) =>
-    `<b class="marker ${hot ? "hot" : ""}" style="left:${p[2]}%;top:${p[3]}%">${p[0]}</b>`;
-  return `<div class="figure ${actual || tab === "aim" ? "" : "overview"}"><img src="${src}" alt="${u.name}">${actual ? "" : tab === "aim" ? `<span class="cross">${ic("Crosshair", 42)}</span>` : path + pin(a, tab === "stand") + pin(b, tab === "effect")}${u.example ? "<small>示意图 · 非实测瞄点</small>" : ""}</div>`;
+const photoTabs = [
+  ["stand", "站位"],
+  ["aim", "瞄点"],
+  ["effect", "效果"],
+] as const;
+type PhotoTab = (typeof photoTabs)[number][0];
+function gallery(
+  u: Utility,
+  tab: PhotoTab = "aim",
+  index = u.defaults[tab],
+  plain = false,
+) {
+  const frames = u.images[tab],
+    f = frames[index];
+  const image = `<div class="figure">
+    <img src="${base + f.src}" alt="${u.name} · ${f.title}" draggable="false"/>
+    ${!plain && f.overlay ? `<img class="annotation" src="${base + f.overlay}" alt="" draggable="false"/>${"lens" in f && f.lens ? `<span class="lens" style="background-image:url('${base + f.src}')"></span>` : ""}` : ""}
+  </div>`;
+  const steps =
+    frames.length > 1
+      ? `<div class="step-tabs">${frames.map((shot, n) => btn("step:" + n, `<span>${n + 1}</span>${shot.title}`, index === n ? "current" : "")).join("")}</div>`
+      : "";
+  const tabs = photoTabs.map(([id, text]) => [
+    id,
+    text + (u.images[id].length > 1 ? " · " + u.images[id].length : ""),
+  ]);
+  return `<div class="gallery" data-id="${u.id}" data-tab="${tab}" data-index="${index}" data-plain="${plain}">
+    ${segment("photo", tabs, tab)}
+    ${btn("zoom", image + ic("Maximize2", 18), "expand", "放大图片")}
+    ${steps}
+    <div class="explain"><p aria-live="polite">${f.caption}</p></div>
+    <div class="frame-tools">
+    ${u.source ? `<a target="_blank" rel="noreferrer" href="${u.source.url}?t=${Math.floor(Number(f.t))}">${u.source.author} · 00:${f.t.padStart(5, "0")} ${ic("ArrowUpRight", 14)}</a>` : ""}
+    ${f.overlay ? btn("plain", ic(plain ? "Eye" : "EyeOff", 16) + (plain ? "显示标注" : "隐藏标注"), "push") : ""}
+    </div>
+  </div>`;
 }
-function gallery(u: Utility, tab = "aim") {
-  return `<div class="gallery" data-id="${u.id}" data-tab="${tab}">${btn("zoom", figure(u, tab) + ic("Maximize2", 18), "expand", "放大图片")}${segment(
-    "photo",
-    [
-      ["aim", "瞄点"],
-      ["stand", "站位"],
-      ["effect", "效果"],
-    ],
-    tab,
-  )}<p>${tab === "aim" ? u.aim || "场景示例，瞄点和投法待跑图验证。" : tab === "stand" ? u.stand || "从 " + u.from + " 出手，图中高亮为起点区域。" : u.effect}</p></div>`;
-}
-function utilityDetail(u: Utility) {
+function utilityDetail(u: Utility, view: string) {
+  const startTab = photoTabs.find(([tab]) => tab === view)?.[0] ?? "aim";
   const related = plans.filter((p) =>
-    p.roles.some((r) => r.gear.includes(u.id)),
+    p.roles.some((r) => r.gear.some((g) => g === u.id)),
   );
-  return `<div class="route">${badge(u.type)}${team(u.side)}${u.from} ${ic("ArrowRight", 15)} ${u.to}<b class="push">${u.action}${u.example ? " · 示例" : ""}</b></div>
- ${gallery(u)}<div class="notes"><h4>什么时候丢</h4><p>${u.when}</p><h4>道具效果</h4><p>${u.effect}</p><div class="chips">${u.tags.map((t) => `<span class="pill">${t}</span>`).join("")}</div>
- ${related.length ? "<h4>相关战术</h4>" + stack(related) : ""}</div>`;
+  return `<div class="route">${badge(u.type)}${team(u.side)}${u.from} ${ic("ArrowRight", 15)} ${u.to}<b class="push">${u.action}</b></div>
+    ${gallery(u, startTab)}<div class="notes"><h4>什么时候丢</h4><p>${u.when}</p><h4>道具效果</h4><p>${u.effect}</p>
+    <div class="chips">${u.tags.map((t) => `<span class="pill">${t}</span>`).join("")}</div>
+    ${related.length ? "<h4>相关战术</h4>" + stack(related) : ""}
+    ${u.source ? `<p class="credit">画面与投法来自 <a href="${u.source.url}" target="_blank" rel="noreferrer">${u.source.title} ${ic("ArrowUpRight", 14)}</a>，标注由 ROUNDKIT 整理。</p>` : ""}</div>`;
 }
 function planDetail(p: Plan, role: number) {
   const person = p.roles[role - 1];
@@ -567,12 +585,14 @@ function planDetail(p: Plan, role: number) {
  ${
    person.gear
      .map((id, i) => {
+       if (typeof id !== "string")
+         return `<div class="pendingGear">${badge(id.type)} ${id.name}<small>教学待补</small></div>`;
        let u = getU(id);
        return `<details ${i ? "" : "open"}><summary>${badge(u.type)}${u.name}<span class="push">${u.action}</span>${ic("ChevronDown", 16)}</summary>${gallery(u)}${btn("open:" + id, "完整道具教学 " + ic("ArrowUpRight", 15), "link")}</details>`;
      })
      .join("") || "<p>无需指定道具，按经济补充。</p>"
  }</section>`
-     : `<div class="notes"><h4>适合什么时候 call</h4><p>${p.when}</p></div>${p.roles.map((r, i) => btn("role:" + (i + 1), `<span class="idx">0${i + 1}</span><span><b>${r.title} · ${r.spawn}</b><small>${r.gun}　${r.gear.map((id) => getU(id).name).join(" / ") || "无需指定道具"}</small></span>${ic("ChevronRight", 16)}`, "roleline")).join("")}`
+     : `<div class="notes"><h4>适合什么时候 call</h4><p>${p.when}</p></div>${p.roles.map((r, i) => btn("role:" + (i + 1), `<span class="idx">0${i + 1}</span><span><b>${r.title} · ${r.spawn}</b><small>${r.gun}　${r.gear.map((id) => gearInfo(id).name).join(" / ") || "无需指定道具"}</small></span>${ic("ChevronRight", 16)}`, "roleline")).join("")}`
  }
  <div class="notes"><h4>全队执行</h4>${p.steps.map((step, i) => `<p><em>0${i + 1}</em>${step}</p>`).join("")}<h4>临场调整</h4><p>${p.backup}</p></div></div>`;
 }
@@ -595,13 +615,14 @@ function openSheet(key: string, arg = "") {
   if (item) {
     recent = [key, ...recent.filter((x) => x !== key)].slice(0, 16);
     save("recent", recent);
-    content = "roles" in item ? planDetail(item, +arg) : utilityDetail(item);
+    content =
+      "roles" in item ? planDetail(item, +arg) : utilityDetail(item, arg);
   } else if (key === "quick") {
     content = `<label class="search">${ic("Hash", 20)}<input id="code" inputmode="numeric" type="search" placeholder="输入短编号，如 11 或 311" aria-label="战术编号" autocomplete="off"></label><div id="quicklist">${stack(eligible())}</div>`;
   } else if (key === "cache") content = cacheInfo();
   else
-    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>两张地图的道具、战术和标记均为操作示例，未在游戏内实测。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
-  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}　·　示例</small>` : ""}<h2>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
+    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>道具状态以详情为准。标为待实测的投法需先跑图验证，战术仍为示例。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
+  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}　·　${"roles" in item ? "战术示例" : item.status}</small>` : ""}<h2 tabindex="-1" autofocus>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
   if (key === "quick") $("#code").focus();
@@ -622,7 +643,11 @@ function route() {
     }
     scrollTo(0, 0);
   }
-  if (key) openSheet(key, arg);
+  if (
+    key &&
+    (["quick", "cache", "about"].includes(key) || all.some((x) => x.id === key))
+  )
+    openSheet(key, arg);
   else {
     if (sheet.open) {
       sheet.close();
@@ -659,9 +684,12 @@ sheet.onclick = (e) => {
     close();
 };
 zoom.onclick = (e) => {
-  if ((e.target as HTMLElement).closest(".figure"))
-    zoom.classList.toggle("enlarged");
-  else zoom.close();
+  if ((e.target as HTMLElement).closest(".figure")) {
+    if (zoom.classList.toggle("enlarged")) {
+      zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2;
+      zoom.scrollTop = (zoom.scrollHeight - zoom.clientHeight) / 2;
+    }
+  } else zoom.close();
 };
 function resetFilter() {
   kind = category = from = to = eco = "";
@@ -703,25 +731,50 @@ function change(k: string, v: string) {
   }
   render();
 }
-function flipPhoto(el: HTMLElement, v: string) {
-  el.outerHTML = gallery(getU(el.dataset.id!), v);
+function flipPhoto(
+  el: HTMLElement,
+  tab: PhotoTab,
+  index?: number,
+  toggle = false,
+) {
+  const plain = el.dataset.plain === "true";
+  el.outerHTML = gallery(
+    getU(el.dataset.id!),
+    tab,
+    index,
+    toggle ? !plain : plain,
+  );
 }
-let touch = 0;
-sheet.addEventListener("touchstart", (e) => (touch = e.touches[0].clientX), {
-  passive: true,
-});
+function stepPhoto(el: HTMLElement, direction: number) {
+  const tab = el.dataset.tab as PhotoTab,
+    u = getU(el.dataset.id!);
+  const frames = photoTabs.flatMap(([id]) =>
+    u.images[id].map((_, i) => ({ id, i })),
+  );
+  const at = frames.findIndex(
+    (f) => f.id === tab && f.i === Number(el.dataset.index),
+  );
+  const next = frames[(at + direction + frames.length) % frames.length];
+  flipPhoto(el, next.id, next.i);
+}
+let touch: Touch | undefined;
+sheet.addEventListener(
+  "touchstart",
+  (e) => {
+    touch = e.touches.length === 1 ? e.touches[0] : undefined;
+  },
+  { passive: true },
+);
 sheet.addEventListener(
   "touchend",
   (e) => {
-    const g = (e.target as HTMLElement).closest<HTMLElement>(".gallery"),
-      dx = touch - e.changedTouches[0].clientX;
-    if (g && Math.abs(dx) > 55) {
-      const names = ["aim", "stand", "effect"];
-      flipPhoto(
-        g,
-        names[(names.indexOf(g.dataset.tab!) + (dx > 0 ? 1 : 2)) % 3],
-      );
-    }
+    const g = (e.target as HTMLElement).closest<HTMLElement>(".gallery");
+    if (!g || !touch) return;
+    const dx = touch.clientX - e.changedTouches[0].clientX,
+      dy = touch.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4)
+      stepPhoto(g, Math.sign(dx));
+    touch = undefined;
   },
   { passive: true },
 );
@@ -808,8 +861,20 @@ document.addEventListener("click", async (e) => {
       point = v;
       break;
     case "photo":
-      flipPhoto(el.closest(".gallery")!, v);
+      flipPhoto(el.closest(".gallery")!, v as PhotoTab);
       return;
+    case "plain":
+    case "step": {
+      const g = el.closest<HTMLElement>(".gallery")!;
+      flipPhoto(
+        g,
+        g.dataset.tab as PhotoTab,
+        Number(k === "plain" ? g.dataset.index : v),
+        k === "plain",
+      );
+      return;
+    }
+
     case "zoom":
       zoom.className = "";
       zoom.innerHTML =
@@ -838,6 +903,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey) && !sheet.open) {
     e.preventDefault();
     $("#search").focus();
+  }
+  if (sheet.open && !zoom.open && ["ArrowRight", "ArrowLeft"].includes(e.key)) {
+    const g = sheet.querySelector<HTMLElement>(
+      ".sheetbody>.gallery,details[open] .gallery",
+    );
+    if (g) stepPhoto(g, e.key === "ArrowRight" ? 1 : -1);
   }
   if (e.key === "Enter" && !e.isComposing) {
     const input = e.target as HTMLInputElement;

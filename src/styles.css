@@ -757,15 +757,11 @@ dialog::backdrop {
   border-radius: 12px;
   touch-action: pan-y;
 }
-.expand > svg,
-.figure small,
-.cross,
-.marker,
-.locator,
-.line {
+.locator {
   position: absolute;
 }
 .expand > svg {
+  position: absolute;
   bottom: 10px;
   right: 10px;
   background: #000a;
@@ -776,27 +772,9 @@ dialog::backdrop {
 .figure img {
   width: 100%;
 }
-.figure small {
-  bottom: 9px;
-  left: 10px;
-  color: #eee;
-  background: #111c;
-  border-radius: 6px;
-  padding: 4px 7px;
-  font-size: 11px;
-}
-.cross,
-.marker,
 .locator {
   transform: translate(-50%, -50%);
 }
-.cross {
-  top: 50%;
-  left: 50%;
-  color: var(--lime);
-  filter: drop-shadow(0 0 2px #000);
-}
-.overview,
 .radar {
   background-color: #121519;
   background-image:
@@ -804,20 +782,6 @@ dialog::backdrop {
     linear-gradient(90deg, #ffffff07 1px, transparent 1px);
   background-size: 23px 23px;
 }
-.figure.overview {
-  width: 100%;
-  aspect-ratio: 16/10;
-}
-.overview img,
-.line {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: auto;
-  height: 100%;
-}
-.overview .marker,
 .locator {
   font-size: 12px;
   background: #101216;
@@ -826,13 +790,6 @@ dialog::backdrop {
   white-space: nowrap;
   padding: 3px 6px;
 }
-.figure.overview {
-  aspect-ratio: 1;
-  max-width: 420px;
-  margin: auto;
-  border-radius: 12px;
-}
-.overview .hot,
 .focus {
   color: #15200b;
   background: var(--lime);
@@ -950,9 +907,7 @@ details .link {
   max-width: min(100vw, 175dvh);
   cursor: zoom-in;
 }
-#zoom .overview {
-  max-width: min(100vw, 100dvh);
-}
+
 #zoom.enlarged .figure {
   width: 200vw;
   max-width: none;
@@ -1542,4 +1497,137 @@ details .link {
   * {
     transition: none !important;
   }
+}
+
+.figure img.annotation {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.gallery .segment {
+  margin: 0 0 12px;
+}
+.step-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.step-tabs button {
+  font-size: 14px;
+  color: var(--muted);
+  flex: 1;
+  white-space: nowrap;
+  gap: 6px;
+  border: 1px solid var(--line);
+  min-height: 42px;
+  min-width: max-content;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: #20242a;
+}
+.step-tabs span {
+  font: 700 12px var(--mono);
+  background: #101216;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.step-tabs .current {
+  background: #bafa5510;
+  color: var(--lime);
+  border-color: #bafa5570;
+}
+.current span {
+  color: #161b0f;
+  background: var(--lime);
+}
+.explain p {
+  color: #eef1f4;
+  line-height: 1.65;
+  min-height: 3.3em;
+}
+.expand + .explain {
+  margin-top: 12px;
+}
+.frame-tools,
+.pendingGear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+.frame-tools a,
+.frame-tools button {
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.frame-tools a {
+  font-size: 12px;
+}
+.pendingGear {
+  padding: 12px 0;
+}
+.pendingGear small {
+  margin-left: auto;
+}
+.notes .credit {
+  margin-top: 16px;
+  font-size: 13px;
+}
+@media (max-width: 500px) {
+  .step-tabs button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .explain p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .step-tabs button {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .step-tabs span {
+    width: 16px;
+    height: 16px;
+    font-size: 11px;
+  }
+}
+
+.sheethead h2:focus {
+  outline: none;
+}
+.lens {
+  position: absolute;
+  top: 40%;
+  right: 4%;
+  width: 24%;
+  aspect-ratio: 1;
+  border: 2px solid var(--lime);
+  outline: 2px solid #111c;
+  border-radius: 50%;
+  background-position: center;
+  background-size: 1250% auto;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 10px #0007;
+}
+.lens:after {
+  content: "";
+  position: absolute;
+  inset: 39%;
+  border: 2px solid var(--lime);
+  outline: 1px solid #101520;
+  box-shadow: inset 0 0 0 1px #1119;
+  border-radius: 50%;
+}
+#zoom .lens {
+  display: none;
 }

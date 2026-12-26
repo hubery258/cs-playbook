@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="guide" stroke="#102019" stroke-width="8" opacity=".92"><path d="M161 297L208 199L320 184L429 203L480 237L482 317L342 341L197 332Z" stroke-dasharray="13 12"/><path d="M465 209L536 133H589"/></g>
+  <g stroke="#c1ff53" stroke-width="4"><path d="M161 297L208 199L320 184L429 203L480 237L482 317L342 341L197 332Z" stroke-dasharray="13 12"/><path d="M465 209L536 133H589"/></g>
+  <g transform="translate(564 107)"><rect width="198" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="99" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">封警家视线</text></g>
+</svg>

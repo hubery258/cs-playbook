@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="guide" stroke="#102019" stroke-width="8" opacity=".92"><circle cx="426" cy="240" r="23"/><path d="M445 226L540 157H577"/><path d="M426 197V112 M409 134L426 112L443 134" stroke-dasharray="12 10"/></g>
+  <g stroke="#c1ff53" stroke-width="4"><circle cx="426" cy="240" r="23"/><path d="M445 226L540 157H577"/><path d="M426 197V112 M409 134L426 112L443 134" stroke-dasharray="12 10"/></g>
+  <g transform="translate(553 131)"><rect width="202" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="101" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">盒子右上角</text></g>
+</svg>

@@ -1,8 +1,8 @@
 # ROUNDKIT
 
-[打开 CS2 小队战术手册](https://hubery258.github.io/cs-playbook/) · [试用 Mirage 三人爆 A 的 2 号位](https://hubery258.github.io/cs-playbook/#tactics/M01P3NO11/2)
+[打开 CS2 小队战术手册](https://hubery258.github.io/cs-playbook/) · [查看 Dust II 蓝箱过点烟](https://hubery258.github.io/cs-playbook/#utility/M02U001)
 
-首版收录 Mirage 与 Dust II 的示例内容。所有瞄点、投法和战术均为交互演示，尚未跑图验证。雷达图连线只用于标记起点与目标，不表示实际抛物线。
+道具库仅保留沙二 A 大过点烟。画面与投法来自 [Tatukunn 的 A 大过点烟教学](https://www.bilibili.com/video/BV1KCYeeEExK/)，配有独立的矢量标注。此投法尚未由小队实测。示例战术保留分工和道具需求，尚未收录的教学不提供链接。
 
 ## 热身时
 
@@ -15,8 +15,8 @@
 ## 内容维护
 
 - `src/content/maps.json` 定义 M01、M02，报点依次存放中文、英文、雷达坐标百分比 x 与 y、场景图编号。
-- `src/content/utilities.json` 每颗道具一个 ID。实测图片放在 public 下，在条目中配置 `images` 的 `aim`、`stand`、`effect` 三个相对路径，以及文字字段 `aim`、`stand`。验证后再把 `example` 改为 false。
-- `src/content/tactics.json` 按角色引用道具 ID，人数和道具数量自动汇总。构建时检查重复编号、报点、角色人数、道具阵营和地图引用。
+- `src/content/utilities.json` 每颗道具一个 ID。在 `images.stand`、`images.aim`、`images.effect` 中按顺序添加图片。每项包含 `src`、`overlay`（可留空）、`title`、`caption` 和原视频秒数 `t`。图片与透明 SVG 标注都用 public 下的相对路径，确保宽高比和坐标一致。`defaults` 分别指定各组首选帧的下标，从 0 开始。中心准星可用 `lens: true` 加放大镜。
+- `src/content/tactics.json` 角色 gear 列表可用道具 ID，尚无教学时填带 name 和 type 的对象，人数和道具数量自动汇总。构建时检查重复编号、报点、角色人数、道具阵营和地图引用。
 - `src/content/knowledge.md` 存放知识笔记。站点和仓库公开，复盘仅保留入口。
 - 所有内容文件由维护者审阅后提交，视为可信静态内容。请勿提交私人数据和未经授权的素材。
 

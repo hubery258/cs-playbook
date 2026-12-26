@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="guide" stroke="#102019" stroke-width="8" opacity=".92"><path d="M354 195V158H418V195 M353 289V330H418V289 M527 218H465L423 249 M435 225L423 249L450 244"/></g>
+  <g stroke="#c1ff53" stroke-width="4"><path d="M354 195V158H418V195 M353 289V330H418V289 M527 218H465L423 249 M435 225L423 249L450 244"/></g>
+  <g transform="translate(518 191)"><rect width="222" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="111" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">贴有横杆这侧</text></g>
+</svg>

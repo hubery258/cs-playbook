@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="guide" stroke="#102019" stroke-width="8" opacity=".92"><circle cx="426" cy="240" r="17"/><path d="M426 308V262 M385 240H405" stroke-dasharray="6 8"/><path d="M440 228L555 133H596 M407 311H423V326"/></g>
+  <g stroke="#c1ff53" stroke-width="4"><circle cx="426" cy="240" r="17"/><path d="M426 308V262 M385 240H405" stroke-dasharray="6 8"/><path d="M440 228L555 133H596 M407 311H423V326"/></g>
+  <g transform="translate(561 107)"><rect width="162" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="81" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">站定直投</text></g>
+</svg>

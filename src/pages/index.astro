@@ -7,18 +7,29 @@ import { Content as Knowledge } from '../content/knowledge.md'
 import maps from '../content/maps.json'
 import tools from '../content/utilities.json'
 import plans from '../content/tactics.json'
+import {existsSync} from 'node:fs'
 import {ok} from 'node:assert/strict'
 
 const ids = [...tools,...plans].map(x=>x.id)
 ok(ids.length===new Set(ids).size,'编号重复')
 for (const u of tools) {
   const map=maps.find(m=>m.code===u.map)
+  for(const tab of ['stand','aim','effect'] as const) {
+    const frames=u.images[tab]
+    ok(frames[u.defaults[tab]],u.id+' 缺少默认图 '+tab)
+    for(const frame of frames) {
+      ok(frame.title && frame.caption && frame.src,u.id+' 图片信息不完整')
+      for(const path of [frame.src,frame.overlay].filter(Boolean))
+        ok(existsSync('public/'+path),u.id+' 图片不存在 '+path)
+    }
+  }
   for (const p of [u.from,u.to]) ok(map?.points.some(x=>x[0]===p),u.id+' 报点不存在 '+p)
 }
 for (const p of plans) {
   ok(p.id===p.map+'P'+p.roles.length+'NO'+p.no,p.id+' 编号与人数不符')
-  for (const id of p.roles.flatMap(r=>r.gear))
-    ok(tools.some(u=>u.id===id && u.map===p.map && u.side===p.side),p.id+' 道具引用错误 '+id)
+  for (const id of p.roles.flatMap<string|{type:string,name:string}>(r=>r.gear))
+    if(typeof id !== "string")ok(id.name && ["烟","火","雷","闪"].includes(id.type),p.id+" 道具信息错误")
+    else ok(tools.some(u=>u.id===id && u.map===p.map && u.side===p.side),p.id+' 道具引用错误 '+id)
 }
 const root=import.meta.env.BASE_URL.replace(/\/?$/, '/')
 ---

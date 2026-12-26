@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 480" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="guide" stroke="#102019" stroke-width="8" opacity=".92"><path d="M358 84V142 M358 202V313 M348 282H280L234 323H175 M328 264L348 282L328 300"/><circle cx="426" cy="240" r="23"/><path d="M447 230L519 173H569"/></g>
+  <g stroke="#c1ff53" stroke-width="4"><path d="M358 84V142 M358 202V313 M348 282H280L234 323H175 M328 264L348 282L328 300"/><circle cx="426" cy="240" r="23"/><path d="M447 230L519 173H569"/></g>
+  <g transform="translate(61 298)"><rect width="164" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="82" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">抵住蓝箱</text></g><g transform="translate(552 146)"><rect width="136" height="52" rx="11" fill="#0a1016" fill-opacity=".94" stroke="#fff" stroke-opacity=".35"/><text x="68" y="36" fill="#c4ff63" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700" text-anchor="middle">接线盒</text></g>
+</svg>

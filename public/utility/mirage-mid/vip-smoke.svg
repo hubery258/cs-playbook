@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 512 288" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#10171a" stroke-width="4.6" opacity=".94"><path d="M158 125L315 112L323 184L166 199Z" stroke-dasharray="8 6"/><path d="M306 109L357 66H396"/></g>
+  <g stroke="#c0ff50" stroke-width="2.3"><path d="M158 125L315 112L323 184L166 199Z" stroke-dasharray="8 6"/><path d="M306 109L357 66H396"/></g>
+  <g transform="translate(343 50)"><rect width="94" height="31" rx="6" fill="#10161b" fill-opacity=".95" stroke="#f4ffe5" stroke-opacity=".25"/><text x="47" y="22" fill="#c1ff64" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" text-anchor="middle">封住中窗</text></g>
+</svg>

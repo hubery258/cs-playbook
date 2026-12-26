@@ -103,6 +103,37 @@ try {
   await go("photo:effect");
   await check("smoke");
   console.log("offline OK", p.url());
+  await p.goto(url + "#utility/M01U011");
+  await check("vip-stop");
+  assert.match(await gallery.innerText(), /停稳，松开静步/);
+  assert.equal(await p.locator(".neighbors").count(), 0);
+  await go("photo:stand");
+  await check("door-close");
+  await go("step:1");
+  await check("door-corner");
+  await go("photo:aim");
+  await go("step:0");
+  await check("vip-start");
+  await p.goto(url + "#utility/M01U012");
+  await check("top-antenna");
+  assert.equal(await p.locator(".neighbors button").count(), 3);
+  await go("photo:stand");
+  await check("bin-close");
+  await go("sibling:M01U013");
+  await check("con-aim");
+  await go("step:1");
+  await check("con-detail");
+  await go("sibling:M01U014");
+  await check("cat-aim");
+  assert.match(await gallery.innerText(), /不按 W/);
+  assert(p.url().endsWith("#utility/M01U014"));
+  await go("step:1");
+  await check("cat-detail");
+  await go("sibling:M01U012");
+  await check("top-antenna");
+  await p.goto(url + "#tactics/M01P2NO07/1");
+  await check("vip-stop");
+  console.log("Offline Mirage gallery and shared lineup navigation OK");
   await ctx.setOffline(false);
   await p.goto(url + "#home");
   await go("reset");
@@ -117,7 +148,16 @@ try {
   assert.equal(await p.locator("main .ucard").count(), 1);
   await go("clear");
   await p.fill("#search", "VIP 烟");
-  assert.equal(await p.locator("main .ucard").count(), 0);
+  assert.equal(await p.locator("main .ucard").count(), 1);
+  await p.fill("#search", "垃圾桶");
+  assert.equal(await p.locator("main .ucard").count(), 3);
+  await go("open:M01U012");
+  await check("top-antenna");
+  await go("sibling:M01U014");
+  await check("cat-aim");
+  await go("close");
+  await p.waitForSelector("#sheet", { state: "hidden" });
+  assert.equal(await p.locator("main .ucard").count(), 3);
   await p.fill("#search", "蓝箱");
   assert.equal(await p.locator("main .ucard").count(), 1);
   await p.fill("#search", "");
@@ -130,6 +170,13 @@ try {
   await go("reset");
   for (const width of [320, 390, 768, 960, 1440]) {
     await p.setViewportSize({ width, height: width > 900 ? 950 : 844 });
+    await p.goto(url + "#utility/M01U013");
+    await check("con-aim");
+    assert(
+      await p
+        .locator(".neighbors")
+        .evaluate((s) => s.scrollWidth <= s.clientWidth),
+    );
     await p.goto(url + "#utility/M02U001");
     await check("release");
     assert(

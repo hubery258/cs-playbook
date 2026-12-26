@@ -1,5 +1,283 @@
 [
   {
+    "id": "M01U011",
+    "map": "M01",
+    "name": "VIP 慢烟",
+    "from": "匪家",
+    "position": "木门台阶",
+    "to": "VIP",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "基础必会",
+      "默认控图"
+    ],
+    "action": "静步定位 · W 跳投",
+    "alias": "VIP烟 中窗烟 窗口烟 慢窗烟 vip慢烟 夹中 window",
+    "effect": "烟在 VIP 窗口内展开，挡住窗口直架中路的视线。",
+    "when": "开局准备控中路，有时间等烟落下时用。让中远队友等你报烟开再过。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-mid/door-wide.webp",
+          "overlay": "utility/mirage-mid/door-wide.svg",
+          "title": "找木门",
+          "caption": "面向匪家木门，走到门前台阶的左端。垃圾桶在更左边。",
+          "t": "8.00"
+        },
+        {
+          "src": "utility/mirage-mid/door-corner.webp",
+          "overlay": "utility/mirage-mid/door-corner.svg",
+          "title": "找夹角",
+          "caption": "对准墙面与台阶侧面相交的角，朝标记走到底。",
+          "t": "9.25"
+        },
+        {
+          "src": "utility/mirage-mid/door-close.webp",
+          "overlay": "utility/mirage-mid/door-close.svg",
+          "title": "抵住",
+          "caption": "贴墙抵住台阶左侧的夹角，转身面向挂毯的红楼。",
+          "t": "10.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-mid/vip-start.webp",
+          "overlay": "utility/mirage-mid/vip-start.svg",
+          "title": "门框定位",
+          "caption": "瞄挂毯后面那扇门的右上角。鼠标别动，按住静步键，只按 W 往前走。",
+          "t": "16.25",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-mid/vip-stop.webp",
+          "overlay": "utility/mirage-mid/vip-stop.svg",
+          "title": "停稳跳投",
+          "caption": "从门框右上角起，静步走到准星与花纹下尖齐平。松 W 停稳，松开静步，再按 W + 空格，左键跳投。",
+          "t": "23.10",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-mid/vip-smoke.webp",
+          "overlay": "utility/mirage-mid/vip-smoke.svg",
+          "title": "封住中窗",
+          "caption": "看红墙上的长窗口，烟在窗内展开。",
+          "t": "39.55"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 2,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U012",
+    "map": "M01",
+    "name": "中路过点烟",
+    "from": "匪家",
+    "position": "垃圾桶",
+    "to": "中远",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "基础必会",
+      "默认控图"
+    ],
+    "action": "站定左键直投",
+    "alias": "中远烟 中路烟 过点烟 蓝墙 天线 top mid",
+    "effect": "封住蓝墙旁的过点视线，让队友从中路入口横过到箱子后面。",
+    "when": "队友准备抢中远，想先过到箱子后时用。提前给烟，等烟开再过。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-mid/bin-wide.webp",
+          "overlay": "utility/mirage-mid/bin-wide.svg",
+          "title": "找垃圾桶",
+          "caption": "匪家木门左边有个垃圾桶。面朝桶，走到右侧靠墙的夹角。",
+          "t": "44.48"
+        },
+        {
+          "src": "utility/mirage-mid/bin-close.webp",
+          "overlay": "utility/mirage-mid/bin-close.svg",
+          "title": "卡进夹角",
+          "caption": "抵住垃圾桶和墙，低头看桶在左、墙在右。保持站定，转身找瞄点。",
+          "t": "46.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-mid/top-antenna.webp",
+          "overlay": "utility/mirage-mid/top-antenna.svg",
+          "title": "天线杆",
+          "caption": "找红楼屋顶右侧的天线，瞄斜杆最左上端。站定左键直投，不跳。",
+          "t": "54.80",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-mid/top-smoke.webp",
+          "overlay": "utility/mirage-mid/top-smoke.svg",
+          "title": "蓝墙侧",
+          "caption": "烟在中远蓝墙边展开，先确认贴墙一侧没有露缝。",
+          "t": "63.40"
+        },
+        {
+          "src": "utility/mirage-mid/top-cross.webp",
+          "overlay": "utility/mirage-mid/top-cross.svg",
+          "title": "箱子侧",
+          "caption": "从中远的箱子旁回看，烟隔开了过点路线和中路。",
+          "t": "64.35"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U013",
+    "map": "M01",
+    "name": "拱门烟",
+    "from": "匪家",
+    "position": "垃圾桶",
+    "to": "拱门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "基础必会",
+      "默认控图"
+    ],
+    "action": "原地左键跳投",
+    "alias": "连接烟 下拱烟 地毯 挂毯 con connector",
+    "effect": "封住拱门下口，挡住拱门守方看向中路的视线。",
+    "when": "队友准备往 B 小走，想先隔开拱门方向时用。有人准备进拱门就先沟通。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-mid/bin-wide.webp",
+          "overlay": "utility/mirage-mid/bin-wide.svg",
+          "title": "找垃圾桶",
+          "caption": "匪家木门左边有个垃圾桶。面朝桶，走到右侧靠墙的夹角。",
+          "t": "44.48"
+        },
+        {
+          "src": "utility/mirage-mid/bin-close.webp",
+          "overlay": "utility/mirage-mid/bin-close.svg",
+          "title": "卡进夹角",
+          "caption": "抵住垃圾桶和墙，低头看桶在左、墙在右。保持站定，转身找瞄点。",
+          "t": "46.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-mid/con-aim.webp",
+          "overlay": "utility/mirage-mid/con-aim.svg",
+          "title": "正常视角",
+          "caption": "看红楼挂毯的右下内沿，从底边往上数第一格的拐角。站定左键跳投。",
+          "t": "81.00",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-mid/con-detail.webp",
+          "overlay": "utility/mirage-mid/con-detail.svg",
+          "title": "第一格",
+          "caption": "看浅色毯心和深色花边的交界，找第一阶横边的右端。记住绿色准星所在的角。",
+          "t": "74.25",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-mid/con-smoke.webp",
+          "overlay": "utility/mirage-mid/con-smoke.svg",
+          "title": "拱门下口",
+          "caption": "从中路看，烟落在通往 A 点的拱门台阶上，覆盖下口。",
+          "t": "92.13"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U014",
+    "map": "M01",
+    "name": "B 小烟",
+    "from": "匪家",
+    "position": "垃圾桶",
+    "to": "B小",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "基础必会",
+      "默认控图"
+    ],
+    "action": "原地左键跳投",
+    "alias": "B小道烟 小道烟 叶尖 树叶 树梢 short catwalk",
+    "effect": "隔开 B 小和中路的视线，减少从侧面看过来的枪线。",
+    "when": "队友要从中路靠近拱门，想先封住 B 小方向时用。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-mid/bin-wide.webp",
+          "overlay": "utility/mirage-mid/bin-wide.svg",
+          "title": "找垃圾桶",
+          "caption": "匪家木门左边有个垃圾桶。面朝桶，走到右侧靠墙的夹角。",
+          "t": "44.48"
+        },
+        {
+          "src": "utility/mirage-mid/bin-close.webp",
+          "overlay": "utility/mirage-mid/bin-close.svg",
+          "title": "卡进夹角",
+          "caption": "抵住垃圾桶和墙，低头看桶在左、墙在右。保持站定，转身找瞄点。",
+          "t": "46.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-mid/cat-aim.webp",
+          "overlay": "utility/mirage-mid/cat-aim.svg",
+          "title": "正常视角",
+          "caption": "看红楼右侧矮墙上方，准星抵住向左伸出的叶尖即可。容错较大，原地左键跳投，不按 W。",
+          "t": "111.00",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-mid/cat-detail.webp",
+          "overlay": "utility/mirage-mid/cat-detail.svg",
+          "title": "认叶尖",
+          "caption": "看绿色准星抵住的细长叶尖。这是近景参照，回到垃圾桶再投。",
+          "t": "103.48",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-mid/cat-smoke.webp",
+          "overlay": "utility/mirage-mid/cat-smoke.svg",
+          "title": "B 小通道",
+          "caption": "烟落在蓝楼和挂毯白墙之间，封住 B 小朝中路看的通道。",
+          "t": "123.78"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
     "id": "M02U001",
     "map": "M02",
     "name": "A 大过点烟",
@@ -15,7 +293,6 @@
     "alias": "过路烟 警家烟 沙二 蓝箱 蓝箱烟 A大烟 a大过点 m0nesy monesy",
     "effect": "挡住警家看向 A 大过点的视线，掩护队友向 A 平台移动。",
     "when": "控住 A 大、队友准备过点时给。等烟展开，确认烟边没有漏缝再过。",
-    "status": "待实测",
     "source": {
       "title": "Tatukunn · 沙二 A 大过点烟",
       "url": "https://www.bilibili.com/video/BV1KCYeeEExK/",
@@ -76,6 +353,7 @@
       "aim": 2,
       "stand": 1,
       "effect": 0
-    }
+    },
+    "position": "蓝箱"
   }
 ]

@@ -240,7 +240,7 @@ const star = (id: string) =>
   );
 const team = (s: string) => `<b class="team ${s}">${s}</b>`;
 function ucard(u: Utility) {
-  return `<article class="ucard">${btn("open:" + u.id, `<div class="preview"><img src="${base + u.images.aim[u.defaults.aim].src}" alt=""/>${badge(u.type)}</div><div class="caption"><h3>${u.name}</h3><div>${team(u.side)}${mapOf(u.map).name}<i></i>${u.from}</div></div>`, "full")}${star(u.id)}</article>`;
+  return `<article class="ucard">${btn("open:" + u.id, `<div class="preview"><img src="${base + u.images.aim[u.defaults.aim].src}" alt=""/>${badge(u.type)}</div><div class="caption"><h3>${u.name}</h3><div>${team(u.side)}${mapOf(u.map).name}<i></i>${u.position}</div></div>`, "full")}${star(u.id)}</article>`;
 }
 const kit = (p: Plan) =>
   Object.keys(types)
@@ -314,6 +314,7 @@ function matchTools(s: string) {
             u.action,
             u.type,
             u.from,
+            u.position,
             u.to,
             ...u.tags,
             mapOf(u.map).name,
@@ -358,7 +359,13 @@ function utilityPage() {
   const positions = (field: "from" | "to", sel: string, text: string) =>
     select(
       field,
-      [["", text], ...unique(pool.map((x) => x[field])).map((x) => [x, x])],
+      [
+        ["", text],
+        ...unique(pool.map((x) => x[field])).map((x) => [x, x]),
+        ...(field === "from"
+          ? unique(pool.map((x) => x.position)).map((x) => [x, x])
+          : []),
+      ],
       sel,
       text,
     );
@@ -366,7 +373,7 @@ function utilityPage() {
     (x) =>
       (!kind || kind === x.type) &&
       (!category || x.tags.includes(category)) &&
-      (!from || from === x.from) &&
+      (!from || from === x.from || from === x.position) &&
       (!to || to === x.to),
   );
   return (
@@ -559,9 +566,23 @@ function gallery(
     ${steps}
     <div class="explain"><p aria-live="polite">${f.caption}</p></div>
     <div class="frame-tools">
-    ${u.source ? `<a target="_blank" rel="noreferrer" href="${u.source.url}?t=${Math.floor(Number(f.t))}">${u.source.author} · 00:${f.t.padStart(5, "0")} ${ic("ArrowUpRight", 14)}</a>` : ""}
+    ${u.source ? `<a target="_blank" rel="noreferrer" href="${u.source.url}?t=${Math.floor(Number(f.t))}">${u.source.author} · 00:${f.t.padStart(5, "0")} ${ic("ArrowUpRight", 14)}</a>` : `<span>${ic("MapPin", 14)} ${u.from} · ${u.position}</span>`}
     ${f.overlay ? btn("plain", ic(plain ? "Eye" : "EyeOff", 16) + (plain ? "显示标注" : "隐藏标注"), "push") : ""}
     </div>
+  </div>`;
+}
+function samePosition(u: Utility) {
+  const siblings = tools.filter(
+    (x) =>
+      x.map === u.map &&
+      x.side === u.side &&
+      x.from === u.from &&
+      x.position === u.position,
+  );
+  if (siblings.length < 2) return "";
+  return `<div class="neighbors" role="group" aria-label="${u.position}同站位道具">
+    <span>同站位</span>
+    ${siblings.map((x) => `<button data-a="sibling:${x.id}" aria-pressed="${x.id === u.id}">${x.name}</button>`).join("")}
   </div>`;
 }
 function utilityDetail(u: Utility, view: string) {
@@ -569,7 +590,8 @@ function utilityDetail(u: Utility, view: string) {
   const related = plans.filter((p) =>
     p.roles.some((r) => r.gear.some((g) => g === u.id)),
   );
-  return `<div class="route">${badge(u.type)}${team(u.side)}${u.from} ${ic("ArrowRight", 15)} ${u.to}<b class="push">${u.action}</b></div>
+  return `<div class="route utility-route">${badge(u.type)}${team(u.side)}${u.position} ${ic("ArrowRight", 15)} ${u.to}<b class="push">${u.action}</b></div>
+    ${samePosition(u)}
     ${gallery(u, startTab)}<div class="notes"><h4>什么时候丢</h4><p>${u.when}</p><h4>道具效果</h4><p>${u.effect}</p>
     <div class="chips">${u.tags.map((t) => `<span class="pill">${t}</span>`).join("")}</div>
     ${related.length ? "<h4>相关战术</h4>" + stack(related) : ""}
@@ -598,7 +620,7 @@ function planDetail(p: Plan, role: number) {
 }
 
 const cacheInfo = () =>
-  `<div class="notes"><h3>${cacheOK ? "两张地图已缓存" : "离线资源准备中"}</h3><p>本站会自动下载 Mirage 和 Dust II 的示例、图片与页面。显示「离线就绪」后，可用当前浏览器断网重开。浏览器清理数据后需重新联网缓存。</p><p>${cacheState}</p>${btn("refresh", ic("RotateCcw") + "检查更新", "pill")}</div>`;
+  `<div class="notes"><h3>${cacheOK ? "两张地图已缓存" : "离线资源准备中"}</h3><p>本站会自动下载 Mirage 和 Dust II 的道具图片与页面。显示「离线就绪」后，可用当前浏览器断网重开。浏览器清理数据后需重新联网缓存。</p><p>${cacheState}</p>${btn("refresh", ic("RotateCcw") + "检查更新", "pill")}</div>`;
 function openSheet(key: string, arg = "") {
   const item = all.find((x) => x.id === key);
   const title =
@@ -621,8 +643,8 @@ function openSheet(key: string, arg = "") {
     content = `<label class="search">${ic("Hash", 20)}<input id="code" inputmode="numeric" type="search" placeholder="输入短编号，如 11 或 311" aria-label="战术编号" autocomplete="off"></label><div id="quicklist">${stack(eligible())}</div>`;
   } else if (key === "cache") content = cacheInfo();
   else
-    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>道具状态以详情为准。标为待实测的投法需先跑图验证，战术仍为示例。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
-  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}　·　${"roles" in item ? "战术示例" : item.status}</small>` : ""}<h2 tabindex="-1" autofocus>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
+    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>同站位道具可在详情里直接切换。现有战术为示例。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
+  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}${"roles" in item ? "　·　战术示例" : ""}</small>` : ""}<h2 tabindex="-1" autofocus>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
   if (key === "quick") $("#code").focus();
@@ -797,6 +819,15 @@ document.addEventListener("click", async (e) => {
       return;
     case "open":
       show(v);
+      return;
+    case "sibling":
+      // Switching targets is one lookup. Back should still close the sheet.
+      if (el.getAttribute("aria-pressed") === "true") return;
+      history.replaceState(history.state, "", "#" + page + "/" + v);
+      route();
+      sheet
+        .querySelector<HTMLButtonElement>(".neighbors [aria-pressed=true]")
+        ?.focus({ preventScroll: true });
       return;
     case "refresh":
       toast("正在检查更新");

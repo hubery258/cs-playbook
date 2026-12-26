@@ -1,0 +1,7 @@
+node_modules/
+.astro/
+dist/
+.work/
+test-results/
+.env*
+*.log

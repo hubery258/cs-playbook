@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 512 288" fill="none" stroke-linecap="round">
+  <g stroke="#10171a" stroke-width="4.6" opacity=".94"><circle cx="256" cy="144" r="10"/><path d="M263.4 137.3L334 74"/></g>
+  <g stroke="#c0ff50" stroke-width="2.3"><circle cx="256" cy="144" r="10"/><path d="M263.4 137.3L334 74"/></g>
+  <g transform="translate(334 58)"><rect width="88" height="31" rx="6" fill="#10161b" fill-opacity=".95" stroke="#f4ffe5" stroke-opacity=".25"/><text x="44" y="22" fill="#c1ff64" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" text-anchor="middle">石块顶边</text></g>
+</svg>

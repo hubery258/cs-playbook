@@ -1,6 +1,7 @@
 [
   {
     "id": "M01U011",
+    "origin": "自录",
     "map": "M01",
     "name": "VIP 慢烟",
     "from": "匪家",
@@ -76,6 +77,7 @@
   },
   {
     "id": "M01U012",
+    "origin": "自录",
     "map": "M01",
     "name": "中路过点烟",
     "from": "匪家",
@@ -143,6 +145,7 @@
   },
   {
     "id": "M01U013",
+    "origin": "自录",
     "map": "M01",
     "name": "拱门烟",
     "from": "匪家",
@@ -211,6 +214,7 @@
   },
   {
     "id": "M01U014",
+    "origin": "自录",
     "map": "M01",
     "name": "B 小烟",
     "from": "匪家",
@@ -278,7 +282,1027 @@
     }
   },
   {
+    "id": "M01U015",
+    "origin": "自录",
+    "map": "M01",
+    "name": "高台连接烟",
+    "from": "A1",
+    "position": "A1 高台木柱",
+    "to": "拱门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "组合道具"
+    ],
+    "action": "站定左键直投",
+    "alias": "A区连接烟 封连接 丛林烟 jungle 爆A",
+    "effect": "挡住连接方向。单烟在跳台一侧留缝，配跳台烟一起封。",
+    "when": "爆 A 先站定直投连接烟，再由队友从同一位置蹲瞄、保持蹲姿跳投跳台烟。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-4.webp",
+          "overlay": "utility/mirage-plays/round-4.svg",
+          "title": "上高台",
+          "caption": "到 A1 外红色 A 箭头前，跳上右边的矮台。",
+          "t": "4.00"
+        },
+        {
+          "src": "utility/mirage-plays/round-13-9.webp",
+          "overlay": "utility/mirage-plays/round-13-9.svg",
+          "title": "找木柱",
+          "caption": "沿台面走到木棚支柱旁，站在台上。",
+          "t": "13.90"
+        },
+        {
+          "src": "utility/mirage-plays/round-15-67.webp",
+          "overlay": "utility/mirage-plays/round-15-67.svg",
+          "title": "贴柱脚",
+          "caption": "脚抵住高台上的柱脚，转身看对面墙顶。",
+          "t": "15.67"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-25-67.webp",
+          "overlay": "utility/mirage-plays/round-25-67.svg",
+          "title": "石块顶边",
+          "caption": "看左侧木棚边突出的方石，瞄顶边中间。站稳左键直投，不跳。",
+          "t": "25.67",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-43-4.webp",
+          "overlay": "utility/mirage-plays/round-43-4.svg",
+          "title": "看左侧烟",
+          "caption": "从 A1 看，左边较低的是连接烟，右边跳台烟补缝。",
+          "t": "43.40"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 2,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U016",
+    "origin": "自录",
+    "map": "M01",
+    "name": "高台跳台烟",
+    "from": "A1",
+    "position": "A1 高台木柱",
+    "to": "跳台",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "组合道具"
+    ],
+    "action": "蹲瞄 · 保持蹲姿跳投",
+    "alias": "跳台烟 阶梯烟 楼梯烟 stairs 爆A",
+    "effect": "封跳台高点，补上连接烟旁的空隙。",
+    "when": "队友的高台连接烟出手后，接同站位的跳台烟。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-4.webp",
+          "overlay": "utility/mirage-plays/round-4.svg",
+          "title": "上高台",
+          "caption": "到 A1 外红色 A 箭头前，跳上右边的矮台。",
+          "t": "4.00"
+        },
+        {
+          "src": "utility/mirage-plays/round-13-9.webp",
+          "overlay": "utility/mirage-plays/round-13-9.svg",
+          "title": "找木柱",
+          "caption": "沿台面走到木棚支柱旁，站在台上。",
+          "t": "13.90"
+        },
+        {
+          "src": "utility/mirage-plays/round-15-67.webp",
+          "overlay": "utility/mirage-plays/round-15-67.svg",
+          "title": "贴柱脚",
+          "caption": "抵住高台柱脚，转向对面墙顶，蹲下再找瞄点。",
+          "t": "15.67"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-35-83.webp",
+          "overlay": "utility/mirage-plays/round-35-83.svg",
+          "title": "砖缝交点",
+          "caption": "先蹲下，从小方石竖直下拉到砖缝交点。一直按住蹲，原地左键跳投，出手时别松蹲。",
+          "t": "35.83",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-54.webp",
+          "overlay": "utility/mirage-plays/round-54.svg",
+          "title": "封跳台",
+          "caption": "看红 A 墙上方，烟盖住跳台。",
+          "t": "54.00"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 2,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U017",
+    "origin": "自录",
+    "map": "M01",
+    "name": "A1 突破闪",
+    "from": "A1",
+    "position": "A1 木门铁窗",
+    "to": "A包点",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "站定左键直投",
+    "alias": "A1出口闪 A1闪 手枪局 双闪",
+    "effect": "闪在 A1 出口上空爆开，干扰面向 A1 的防守。",
+    "when": "绿龙手枪局有加配时，火一出手就去木门。配合 A1 启动报闪、连给两颗，A2 同步出。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-68-1.webp",
+          "overlay": "utility/mirage-plays/round-68-1.svg",
+          "title": "找木门",
+          "caption": "找 A1 外嵌着小铁窗的木门。",
+          "t": "68.10"
+        },
+        {
+          "src": "utility/mirage-plays/round-70-67.webp",
+          "overlay": "utility/mirage-plays/round-70-67.svg",
+          "title": "贴正中",
+          "caption": "对正小铁窗中间，向前贴紧门板。",
+          "t": "70.67"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-76-45.webp",
+          "overlay": "utility/mirage-plays/round-76-45.svg",
+          "title": "灯尖",
+          "caption": "抬头找右墙黑色壁灯，瞄灯顶中间的小尖，左键直投。",
+          "t": "76.45",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-116-67.webp",
+          "overlay": "utility/mirage-plays/round-116-67.svg",
+          "title": "看轨迹",
+          "caption": "闪从拱门上方向包点飞出。",
+          "t": "116.67"
+        },
+        {
+          "src": "utility/mirage-plays/round-120-45.webp",
+          "overlay": "utility/mirage-plays/round-120-45.svg",
+          "title": "架点视角",
+          "caption": "面向 A1 架枪时的受闪效果。背闪或遮挡会影响白屏。",
+          "t": "120.45"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U018",
+    "origin": "自录",
+    "map": "M01",
+    "name": "警家烟",
+    "from": "A1",
+    "position": "木门右侧墙角",
+    "to": "警家",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "基础必会",
+      "爆弹进点"
+    ],
+    "action": "原地左键跳投",
+    "alias": "CT烟 警家浅烟 爆A",
+    "effect": "封警家坡口，挡住警家看向包点的视线。",
+    "when": "常规爆 A 封警家用。要往前抢警家时，改用 A1 右箱的警家深烟。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-85-66.webp",
+          "overlay": "utility/mirage-plays/round-85-66.svg",
+          "title": "认墙角",
+          "caption": "面向带铁窗的木门，沿墙向右走到外角。",
+          "t": "85.66"
+        },
+        {
+          "src": "utility/mirage-plays/round-89-67.webp",
+          "overlay": "utility/mirage-plays/round-89-67.svg",
+          "title": "贴墙角",
+          "caption": "低头对准两面石墙交线的底端，贴紧再转身。",
+          "t": "89.67"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-95-65.webp",
+          "overlay": "utility/mirage-plays/round-95-65.svg",
+          "title": "对齐楼角",
+          "caption": "找远处黄楼右上角，瞄细杆与墙顶的交点，原地左键跳投。",
+          "t": "95.65",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-103-48.webp",
+          "overlay": "utility/mirage-plays/round-103-48.svg",
+          "title": "封坡口",
+          "caption": "烟在警家坡口展开。",
+          "t": "103.48"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U019",
+    "origin": "自录",
+    "map": "M01",
+    "name": "警家深烟",
+    "from": "A1",
+    "position": "A1 出口右箱",
+    "to": "警家",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "组合道具"
+    ],
+    "action": "蹲姿左键跳投",
+    "alias": "深警家烟 警家烟 CT烟 抢警家 手枪局",
+    "effect": "烟落在更深的警家台阶，留出前顶空间。近处仍需清人。",
+    "when": "手枪局有额外烟时，给完双闪跟进 A1，队友掩护下补深烟。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-130-06.webp",
+          "overlay": "utility/mirage-plays/round-130-06.svg",
+          "title": "找右箱",
+          "caption": "走到 A1 出口，找右手边大箱前面的矮木箱。",
+          "t": "130.06"
+        },
+        {
+          "src": "utility/mirage-plays/round-132-2.webp",
+          "overlay": "utility/mirage-plays/round-132-2.svg",
+          "title": "抵箱蹲下",
+          "caption": "顶住矮箱靠大箱这边的角，蹲下看前方箱堆。",
+          "t": "132.20"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-140-65.webp",
+          "overlay": "utility/mirage-plays/round-140-65.svg",
+          "title": "叠箱接缝",
+          "caption": "蹲着瞄上下两层箱子的横缝与竖边相交处，从蹲姿左键跳投。",
+          "t": "140.65",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-152-13.webp",
+          "overlay": "utility/mirage-plays/round-152-13.svg",
+          "title": "看烟深度",
+          "caption": "警家台阶深处起烟，队友可以沿箱边前压。",
+          "t": "152.13"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U020",
+    "origin": "自录",
+    "map": "M01",
+    "name": "二楼下反清闪",
+    "from": "A包点",
+    "position": "A2 楼下墙角",
+    "to": "A1",
+    "type": "闪",
+    "side": "CT",
+    "tags": [
+      "基础必会",
+      "组合道具",
+      "反清"
+    ],
+    "action": "原地左键跳投",
+    "alias": "A1反清闪 二楼下闪 A2楼下 三箱",
+    "effect": "让拉出 A1 的人吃闪或转头，给三箱队友反拉的时机。",
+    "when": "听见 A1 要出就报闪，让三箱队友先躲，闪爆再拉。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-165-18.webp",
+          "overlay": "utility/mirage-plays/round-165-18.svg",
+          "title": "进二楼下",
+          "caption": "到 A2 楼下，找梯子左边的内角。",
+          "t": "165.18"
+        },
+        {
+          "src": "utility/mirage-plays/round-167-54.webp",
+          "overlay": "utility/mirage-plays/round-167-54.svg",
+          "title": "贴内角",
+          "caption": "走到底抵住内角，再转身看出口。",
+          "t": "167.54"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-180-25.webp",
+          "overlay": "utility/mirage-plays/round-180-25.svg",
+          "title": "竖框中段",
+          "caption": "瞄箱子旁竖木框的中段，容错较大。原地左键跳投。",
+          "t": "180.25",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-206-8.webp",
+          "overlay": "utility/mirage-plays/round-206-8.svg",
+          "title": "三箱视角",
+          "caption": "黄线是闪光轨迹，三箱队友躲好等闪爆。",
+          "t": "206.80"
+        },
+        {
+          "src": "utility/mirage-plays/round-196-55.webp",
+          "overlay": "utility/mirage-plays/round-196-55.svg",
+          "title": "A1 视角",
+          "caption": "从 A1 正面看包点时的受闪效果。",
+          "t": "196.55"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U021",
+    "origin": "自录",
+    "map": "M01",
+    "name": "手枪局连接烟",
+    "from": "A1",
+    "position": "A1 木柱墙角",
+    "to": "拱门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "蹲瞄 · 站起跳投",
+    "alias": "连接烟 烟火 抢警家 手枪局",
+    "effect": "隔开连接方向，配合同站位跳台火掩护 A1 和二楼同步出。",
+    "when": "A1 两人和 A2 两人都贴好前点再给烟。烟离手开始计时，等满 6 秒再静步往前走给跳台火。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-228-2.webp",
+          "overlay": "utility/mirage-plays/round-228-2.svg",
+          "title": "找木柱",
+          "caption": "找 A1 台阶边、白墙旁的木柱。这组站在地面，不上高台。",
+          "t": "228.20"
+        },
+        {
+          "src": "utility/mirage-plays/round-240.webp",
+          "overlay": "utility/mirage-plays/round-240.svg",
+          "title": "顶死夹角",
+          "caption": "抵住木柱和浅色墙的夹角。连接烟和跳台火从这里起手。",
+          "t": "240.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-247-75.webp",
+          "overlay": "utility/mirage-plays/round-247-75.svg",
+          "title": "蹲瞄横杆",
+          "caption": "蹲下，瞄脚手架竖杆向右伸出的小横棍根部。锁住鼠标。",
+          "t": "247.75",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/round-249-52.webp",
+          "overlay": "utility/mirage-plays/round-249-52.svg",
+          "title": "站起跳投",
+          "caption": "保持鼠标不动，松蹲站直，原地左键跳投。",
+          "t": "249.52",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-304-43.webp",
+          "overlay": "utility/mirage-plays/round-304-43.svg",
+          "title": "烟火配合",
+          "caption": "左侧连接封烟，右侧跳台起火，队友看火起出。",
+          "t": "304.43"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U022",
+    "origin": "自录",
+    "map": "M01",
+    "name": "跳台火",
+    "from": "A1",
+    "position": "A1 木柱墙角",
+    "to": "跳台",
+    "type": "火",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "静步 W 左键跳投",
+    "alias": "手枪局 烟火 楼梯火 阶梯火",
+    "effect": "火铺到跳台和箱边，逼走架 A1 的人。",
+    "when": "连接烟离手后等 6 秒才开始静步走。火一出手就去木门接闪，火爆开时 A1、A2 跟闪一起出。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-228-2.webp",
+          "overlay": "utility/mirage-plays/round-228-2.svg",
+          "title": "找木柱",
+          "caption": "找 A1 台阶边、白墙旁的木柱。这组站在地面，不上高台。",
+          "t": "228.20"
+        },
+        {
+          "src": "utility/mirage-plays/round-240.webp",
+          "overlay": "utility/mirage-plays/round-240.svg",
+          "title": "顶死夹角",
+          "caption": "抵住木柱和浅色墙的夹角。连接烟和跳台火从这里起手。",
+          "t": "240.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-257-7.webp",
+          "overlay": "utility/mirage-plays/round-257-7.svg",
+          "title": "上横线交点",
+          "caption": "瞄浅色细竖线与上面那条横线的交点。烟出手满 6 秒后再按静步和 W，鼠标不动。",
+          "t": "257.70",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/round-275-27.webp",
+          "overlay": "utility/mirage-plays/round-275-27.svg",
+          "title": "下一横线",
+          "caption": "静步往前走，准星与下一条细横线齐平时，移动中左键跳投。别停，也别等到更下面那条粗白缝。",
+          "t": "275.27",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-283-61.webp",
+          "overlay": "utility/mirage-plays/round-283-61.svg",
+          "title": "看铺火",
+          "caption": "检查火有没有铺上跳台箱子。",
+          "t": "283.61"
+        },
+        {
+          "src": "utility/mirage-plays/round-304-43.webp",
+          "overlay": "utility/mirage-plays/round-304-43.svg",
+          "title": "一起出",
+          "caption": "左边烟已展开，右边火起就出。",
+          "t": "304.43"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U023",
+    "origin": "自录",
+    "map": "M01",
+    "name": "超市窗口烟",
+    "from": "匪家",
+    "position": "后路楼梯下",
+    "to": "超市",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "默认控图",
+      "爆弹进点"
+    ],
+    "action": "原地左键跳投",
+    "alias": "超市烟 厨房烟 B区 窗户烟 market",
+    "effect": "烟在超市窗口展开，隔开窗口看 B 区的视线，超市门仍要看。",
+    "when": "准备出 B 二楼时提前给，投完可以上台阶接 B 区高闪。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-566.webp",
+          "overlay": "utility/mirage-plays/round-566.svg",
+          "title": "找楼梯",
+          "caption": "从匪家后路下楼，找贴着纸的墙和右边通道交界处。",
+          "t": "566.00"
+        },
+        {
+          "src": "utility/mirage-plays/round-567-2.webp",
+          "overlay": "utility/mirage-plays/round-567-2.svg",
+          "title": "顶住墙角",
+          "caption": "抵住贴纸墙和凸出墙柱的夹角，转身抬头找塔。",
+          "t": "567.20"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-587-8.webp",
+          "overlay": "utility/mirage-plays/round-587-8.svg",
+          "title": "找塔尖",
+          "caption": "瞄高塔右上角凸起的石尖，附近一小块都可以。原地左键跳投。",
+          "t": "587.80",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-597-94.webp",
+          "overlay": "utility/mirage-plays/round-597-94.svg",
+          "title": "封窗口",
+          "caption": "烟在超市窗前散开，注意右边的门。",
+          "t": "597.94"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U024",
+    "origin": "自录",
+    "map": "M01",
+    "name": "B 小过点闪",
+    "from": "B二楼",
+    "position": "B 二楼楼梯口",
+    "to": "B小",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "站定左键直投",
+    "alias": "B小闪 B小过点闪 B二楼闪 B2闪",
+    "effect": "闪弹出 B 二楼窗口，干扰 B 小架二楼的 CT。",
+    "when": "队友即将过 B 二楼窗口时给，报闪后再过。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-609.webp",
+          "overlay": "utility/mirage-plays/round-609.svg",
+          "title": "找台阶",
+          "caption": "面朝 B 二楼地毯，走上台阶靠左站。",
+          "t": "609.00"
+        },
+        {
+          "src": "utility/mirage-plays/round-613.webp",
+          "overlay": "utility/mirage-plays/round-613.svg",
+          "title": "贴左角",
+          "caption": "脚抵住最上一级台阶左边的墙角，转身看梁下。",
+          "t": "613.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-617-7.webp",
+          "overlay": "utility/mirage-plays/round-617-7.svg",
+          "title": "认墙面",
+          "caption": "找木梁下面、木柱右侧墙上的浅色斑。",
+          "t": "617.70",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/round-621-65.webp",
+          "overlay": "utility/mirage-plays/round-621-65.svg",
+          "title": "瞄斑尖",
+          "caption": "对准灰痕旁白斑的尖端，站定左键直投。",
+          "t": "621.65",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-623-75.webp",
+          "overlay": "utility/mirage-plays/round-623-75.svg",
+          "title": "看反弹",
+          "caption": "看黄色轨迹，闪从二楼窗口弹出。",
+          "t": "623.75"
+        },
+        {
+          "src": "utility/mirage-plays/round-639.webp",
+          "overlay": "utility/mirage-plays/round-639.svg",
+          "title": "B 小视角",
+          "caption": "B 小面朝二楼过点位置时的受闪效果。",
+          "t": "639.00"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U025",
+    "origin": "自录",
+    "map": "M01",
+    "name": "沙袋补 VIP 烟",
+    "from": "中远",
+    "position": "沙袋车轮旁",
+    "to": "VIP",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "默认控图",
+      "自助道具"
+    ],
+    "action": "蹲姿左键直投",
+    "alias": "补窗烟 VIP烟 中路沙袋补烟 中窗烟",
+    "effect": "从中远补封 VIP 窗口，延长中路控图时间。",
+    "when": "首颗中路烟快散时补。需要看清投掷长准星的 −1x 刻度。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/round-666-16.webp",
+          "overlay": "utility/mirage-plays/round-666-16.svg",
+          "title": "找木车",
+          "caption": "到中远沙袋找木车，钻进车轮和纸箱之间。",
+          "t": "666.16"
+        },
+        {
+          "src": "utility/mirage-plays/round-670-24.webp",
+          "overlay": "utility/mirage-plays/round-670-24.svg",
+          "title": "挤进缝里",
+          "caption": "抵住车轮和纸箱夹角，蹲下。",
+          "t": "670.24"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/round-683-17.webp",
+          "overlay": "utility/mirage-plays/round-683-17.svg",
+          "title": "认参照物",
+          "caption": "先看木车栏杆与竖杆交接处的小缺口。下一步改用左侧刻度来对。",
+          "t": "683.17",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/round-689-86.webp",
+          "overlay": "utility/mirage-plays/round-689-86.svg",
+          "title": "用左刻度",
+          "caption": "保持蹲姿，用准星左边 −1x 刻度的上端对住缺口，左键直投。留意准星中心在缺口右边。",
+          "t": "689.86"
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/round-696-79.webp",
+          "overlay": "utility/mirage-plays/round-696-79.svg",
+          "title": "补封 VIP",
+          "caption": "从中远看，烟落在红墙的 VIP 窗内。",
+          "t": "696.79"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U026",
+    "origin": "自录",
+    "map": "M01",
+    "name": "B 区高闪",
+    "from": "匪家",
+    "position": "后路楼梯上",
+    "to": "B包点",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "默认控图",
+      "组合道具"
+    ],
+    "action": "W 左键跳投",
+    "alias": "B高闪 B区高闪 约束闪 超市窗口烟后续",
+    "effect": "高闪飞向 B 区，主要约束防守站位，不能当作必白闪。",
+    "when": "超市窗口烟出手后，上到楼梯平台接这颗，给 B 二楼队友争取空间。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/extra-16-1.webp",
+          "overlay": "utility/mirage-plays/extra-16-1.svg",
+          "title": "上平台",
+          "caption": "上到后路台阶顶端，在平地起手。",
+          "t": "16.10"
+        },
+        {
+          "src": "utility/mirage-plays/extra-17-24.webp",
+          "overlay": "utility/mirage-plays/extra-17-24.svg",
+          "title": "正对绿门",
+          "caption": "转向通道尽头的绿门，找门上方的小窗。",
+          "t": "17.24"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/extra-22-7.webp",
+          "overlay": "utility/mirage-plays/extra-22-7.svg",
+          "title": "小窗左沿",
+          "caption": "从小窗左边缘竖直下拉到绿门上方横梁的上沿，按 W 左键跳投。",
+          "t": "22.70",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/extra-33-62.webp",
+          "overlay": "utility/mirage-plays/extra-33-62.svg",
+          "title": "看飞行方向",
+          "caption": "左下练习视窗显示飞向 B 区的轨迹，录屏没有防守方的受闪视角。",
+          "t": "33.62"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U027",
+    "origin": "自录",
+    "map": "M01",
+    "name": "VIP 炸烟雷 · 右侧",
+    "from": "VIP",
+    "position": "VIP 桌脚",
+    "to": "中路",
+    "type": "雷",
+    "side": "CT",
+    "tags": [
+      "自助道具",
+      "反清"
+    ],
+    "action": "站定左键直投",
+    "alias": "VIP炸烟雷 右边炸烟 开烟雷 炸窗烟",
+    "effect": "雷反弹后短暂炸开窗烟右侧，给狙击枪一条看中路的视线。",
+    "when": "VIP 被封，想看窗口右侧时用。投完先躲回墙后，等雷爆再架。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/extra-58-95.webp",
+          "overlay": "utility/mirage-plays/extra-58-95.svg",
+          "title": "找桌脚",
+          "caption": "找 VIP 里长桌贴墙的左桌脚。",
+          "t": "58.95"
+        },
+        {
+          "src": "utility/mirage-plays/extra-60-91.webp",
+          "overlay": "utility/mirage-plays/extra-60-91.svg",
+          "title": "贴墙",
+          "caption": "紧靠桌脚贴住墙，转身抬头看木顶。",
+          "t": "60.91"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/extra-83.webp",
+          "overlay": "utility/mirage-plays/extra-83.svg",
+          "title": "认白条",
+          "caption": "看右侧木板接缝旁的小白条，先认清白条的上沿。",
+          "t": "83.00",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/extra-115-22.webp",
+          "overlay": "utility/mirage-plays/extra-115-22.svg",
+          "title": "往右微调",
+          "caption": "从白条上沿往右移一点，瞄图中位置，左键直投，借木顶反弹。",
+          "t": "115.22",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/extra-118-91.webp",
+          "overlay": "utility/mirage-plays/extra-118-91.svg",
+          "title": "看右侧",
+          "caption": "烟短暂散开，窗口右侧露出视野。",
+          "t": "118.91"
+        },
+        {
+          "src": "utility/mirage-plays/extra-119-38.webp",
+          "overlay": "utility/mirage-plays/extra-119-38.svg",
+          "title": "开镜视角",
+          "caption": "雷爆后迅速看中路，烟会很快合上。",
+          "t": "119.38"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U028",
+    "origin": "自录",
+    "map": "M01",
+    "name": "VIP 炸烟雷 · 左侧",
+    "from": "VIP",
+    "position": "VIP 对侧墙角",
+    "to": "中路",
+    "type": "雷",
+    "side": "CT",
+    "tags": [
+      "自助道具",
+      "反清"
+    ],
+    "action": "站定右键轻投",
+    "alias": "VIP炸烟雷 左边炸烟 开烟雷 炸窗烟",
+    "effect": "炸开窗烟左侧一条较窄的视线。",
+    "when": "VIP 窗烟封死，想短暂看左侧时用。雷爆前注意避开伤害。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/extra-125-9.webp",
+          "overlay": "utility/mirage-plays/extra-125-9.svg",
+          "title": "顶墙角",
+          "caption": "换到桌脚对面，低头抵住两面墙的夹角。",
+          "t": "125.90"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/extra-142-85.webp",
+          "overlay": "utility/mirage-plays/extra-142-85.svg",
+          "title": "第四块板",
+          "caption": "抬头看天花板，数到第四块木板，瞄图中板角，原地右键轻投。",
+          "t": "142.85",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/extra-145-47.webp",
+          "overlay": "utility/mirage-plays/extra-145-47.svg",
+          "title": "看炸点",
+          "caption": "雷在窗边爆开，准备接枪。",
+          "t": "145.47"
+        },
+        {
+          "src": "utility/mirage-plays/extra-147-23.webp",
+          "overlay": "utility/mirage-plays/extra-147-23.svg",
+          "title": "开镜视角",
+          "caption": "左侧能看到的范围较窄，抓住烟合拢前的时机。",
+          "t": "147.23"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 0,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M01U029",
+    "origin": "自录",
+    "map": "M01",
+    "name": "VIP 中路反清闪",
+    "from": "VIP",
+    "position": "VIP 长凳墙角",
+    "to": "中路",
+    "type": "闪",
+    "side": "CT",
+    "tags": [
+      "组合道具",
+      "反清"
+    ],
+    "action": "蹲姿右键跳投",
+    "alias": "中路闪 VIP反清闪 中远反清闪",
+    "effect": "闪从 VIP 窗口爆开，干扰面向窗口的中路进攻方。",
+    "when": "队友准备反清中路时，先报闪让队友转头，闪爆再一起拉。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/mirage-plays/extra-153-66.webp",
+          "overlay": "utility/mirage-plays/extra-153-66.svg",
+          "title": "找长凳",
+          "caption": "找到长凳旁凸出的墙角。",
+          "t": "153.66"
+        },
+        {
+          "src": "utility/mirage-plays/extra-155-25.webp",
+          "overlay": "utility/mirage-plays/extra-155-25.svg",
+          "title": "顶角蹲下",
+          "caption": "贴住长凳旁的墙角，蹲下。",
+          "t": "155.25"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/mirage-plays/extra-158-32.webp",
+          "overlay": "utility/mirage-plays/extra-158-32.svg",
+          "title": "找地砖",
+          "caption": "从长凳旁看向窗口，找墙角外地砖上的深色污渍。",
+          "t": "158.32",
+          "lens": true
+        },
+        {
+          "src": "utility/mirage-plays/extra-164-43.webp",
+          "overlay": "utility/mirage-plays/extra-164-43.svg",
+          "title": "瞄污渍尖",
+          "caption": "蹲下对准深色污渍尖端，从蹲姿右键跳投。",
+          "t": "164.43",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/mirage-plays/extra-173-43.webp",
+          "overlay": "utility/mirage-plays/extra-173-43.svg",
+          "title": "窗口视角",
+          "caption": "闪在 VIP 窗口附近爆开。",
+          "t": "173.43"
+        },
+        {
+          "src": "utility/mirage-plays/extra-178-43.webp",
+          "overlay": "utility/mirage-plays/extra-178-43.svg",
+          "title": "中路视角",
+          "caption": "从中路看向 VIP 的受闪效果。",
+          "t": "178.43"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
     "id": "M02U001",
+    "origin": "B 站",
     "map": "M02",
     "name": "A 大过点烟",
     "from": "A大",
@@ -355,5 +1379,848 @@
       "effect": 0
     },
     "position": "蓝箱"
+  },
+  {
+    "id": "M02U002",
+    "origin": "自录",
+    "map": "M02",
+    "name": "中门烟 · 箱子",
+    "from": "中远",
+    "position": "自杀箱子",
+    "to": "中门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "默认控图",
+      "基础必会"
+    ],
+    "action": "站定左键直投",
+    "alias": "中门烟 自杀烟 中路烟",
+    "effect": "烟落在中门前，挡住警家从门缝直架中路的视线。",
+    "when": "开局要控中路，从匪家跳下自杀后用。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-10.webp",
+          "overlay": "utility/dust2-plays/d2-10.svg",
+          "title": "进自杀",
+          "caption": "从匪家跳下，找头顶有木梁的通道。",
+          "t": "10.00"
+        },
+        {
+          "src": "utility/dust2-plays/d2-12-91.webp",
+          "overlay": "utility/dust2-plays/d2-12-91.svg",
+          "title": "抵住左角",
+          "caption": "贴左墙，顶住绿色箱子左下角。",
+          "t": "12.91"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-25-58.webp",
+          "overlay": "utility/dust2-plays/d2-25-58.svg",
+          "title": "铁片拐点",
+          "caption": "看上面小木箱的金属包边，竖线与横线相交的折角就是瞄点。站稳左键直投。",
+          "t": "25.58",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-29-5.webp",
+          "overlay": "utility/dust2-plays/d2-29-5.svg",
+          "title": "中门落点",
+          "caption": "看左下角练习视窗，烟从箱顶飞到中门前。",
+          "t": "29.50"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U003",
+    "origin": "自录",
+    "map": "M02",
+    "name": "中门烟 · 天线",
+    "from": "中远",
+    "position": "中远白墙外角",
+    "to": "中门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "默认控图"
+    ],
+    "action": "站定左键直投",
+    "alias": "中路烟 中门烟 电线 电视天线",
+    "effect": "烟落在中门靠 B1 的一侧，封中门。",
+    "when": "走中远想顺手封中门时用，注意 B1 出口。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-49.webp",
+          "overlay": "utility/dust2-plays/d2-49.svg",
+          "title": "找外角",
+          "caption": "找中远小路口白墙的外角，脚下有一条红砖。",
+          "t": "49.00"
+        },
+        {
+          "src": "utility/dust2-plays/d2-51.webp",
+          "overlay": "utility/dust2-plays/d2-51.svg",
+          "title": "贴住墙角",
+          "caption": "低头对正红砖尽头，紧贴外角。",
+          "t": "51.00"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-60-86.webp",
+          "overlay": "utility/dust2-plays/d2-60-86.svg",
+          "title": "最左一根",
+          "caption": "找红色百叶窗楼顶的小天线，瞄最左一根短杆的端头，左键直投。",
+          "t": "60.86",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-68-41.webp",
+          "overlay": "utility/dust2-plays/d2-68-41.svg",
+          "title": "看落点",
+          "caption": "从 A 小看中门，烟在门前靠 B1 的位置落地。",
+          "t": "68.41"
+        },
+        {
+          "src": "utility/dust2-plays/d2-69-84.webp",
+          "overlay": "utility/dust2-plays/d2-69-84.svg",
+          "title": "看起烟",
+          "caption": "中门前开始起烟，别急着过。",
+          "t": "69.84"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U004",
+    "origin": "自录",
+    "map": "M02",
+    "name": "抢 A 大闪 · 右侧",
+    "from": "A大门",
+    "position": "大门外绿墙角",
+    "to": "A大",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "原地左键跳投",
+    "alias": "抢A大闪 A门闪 树闪 大门闪",
+    "effect": "闪越过 A 门右边的墙，干扰 A 大架门的防守。",
+    "when": "前两个身位抢 A 大，后面的队友给闪。可和门顶闪交叉给。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-75-6.webp",
+          "overlay": "utility/dust2-plays/d2-75-6.svg",
+          "title": "找绿墙",
+          "caption": "在 A 大门外找绿墙和卷帘门交界的外角。",
+          "t": "75.60"
+        },
+        {
+          "src": "utility/dust2-plays/d2-76-52.webp",
+          "overlay": "utility/dust2-plays/d2-76-52.svg",
+          "title": "顶住外角",
+          "caption": "正对墙角棱线贴紧，回头看 A 大门。",
+          "t": "76.52"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-94-81.webp",
+          "overlay": "utility/dust2-plays/d2-94-81.svg",
+          "title": "墙沿起点",
+          "caption": "找门右侧棕榈树旁的矮墙上沿，瞄门边与墙沿交界一带，原地左键跳投。",
+          "t": "94.81",
+          "lens": true
+        },
+        {
+          "src": "utility/dust2-plays/d2-88-6.webp",
+          "overlay": "utility/dust2-plays/d2-88-6.svg",
+          "title": "偏上一点",
+          "caption": "也可以沿这条竖线上移到图中位置，原地左键跳投。",
+          "t": "88.60",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-96-97.webp",
+          "overlay": "utility/dust2-plays/d2-96-97.svg",
+          "title": "右侧轨迹",
+          "caption": "看门右侧上方黄线，闪越墙飞向 A 大。",
+          "t": "96.97"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U005",
+    "origin": "自录",
+    "map": "M02",
+    "name": "抢 A 大闪 · 门顶",
+    "from": "A大门",
+    "position": "大门外绿墙角",
+    "to": "A大",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "原地左键跳投",
+    "alias": "抢A大闪 A门闪 大门闪",
+    "effect": "从门顶正上方飞过，和右侧闪错开角度。",
+    "when": "队友过门抢 A 大前报闪。两人给闪就和右侧闪各给一颗。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-75-6.webp",
+          "overlay": "utility/dust2-plays/d2-75-6.svg",
+          "title": "找绿墙",
+          "caption": "在 A 大门外找绿墙和卷帘门交界的外角。",
+          "t": "75.60"
+        },
+        {
+          "src": "utility/dust2-plays/d2-76-52.webp",
+          "overlay": "utility/dust2-plays/d2-76-52.svg",
+          "title": "顶住外角",
+          "caption": "正对墙角棱线贴紧，回头看 A 大门。",
+          "t": "76.52"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-105-92.webp",
+          "overlay": "utility/dust2-plays/d2-105-92.svg",
+          "title": "门顶中缝",
+          "caption": "瞄拱门正中最上面那条缝的下端，原地左键跳投。",
+          "t": "105.92",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-108-65.webp",
+          "overlay": "utility/dust2-plays/d2-108-65.svg",
+          "title": "门顶轨迹",
+          "caption": "黄线从大门正上方越过，留意和右侧闪的角度差。",
+          "t": "108.65"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U006",
+    "origin": "自录",
+    "map": "M02",
+    "name": "抢 A 大闪 · 1分49秒",
+    "from": "过点",
+    "position": "警家上 A 白墙",
+    "to": "A大门",
+    "type": "闪",
+    "side": "CT",
+    "tags": [
+      "出生身位",
+      "组合道具"
+    ],
+    "action": "1:49 左键直投",
+    "alias": "抢A大闪 警家闪 药店闪 149 下坑闪",
+    "effect": "白从 A 门抢出的 T，掩护前点队友过到大坑。",
+    "when": "开局前两身位抢 A 大，后身位看回合倒计时，1:49 出手。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-138.webp",
+          "overlay": "utility/dust2-plays/d2-138.svg",
+          "title": "找路口",
+          "caption": "从警家上 A，找蓝色路牌这面墙的外角。",
+          "t": "138.00"
+        },
+        {
+          "src": "utility/dust2-plays/d2-140-13.webp",
+          "overlay": "utility/dust2-plays/d2-140-13.svg",
+          "title": "贴住墙角",
+          "caption": "沿路边贴紧外角，转身抬头找药店招牌。",
+          "t": "140.13"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-144-8.webp",
+          "overlay": "utility/dust2-plays/d2-144-8.svg",
+          "title": "认绿十字",
+          "caption": "先认准药店招牌上的绿色十字。",
+          "t": "144.80",
+          "lens": true
+        },
+        {
+          "src": "utility/dust2-plays/d2-154-5.webp",
+          "overlay": "utility/dust2-plays/d2-154-5.svg",
+          "title": "上拉到牌边",
+          "caption": "从绿十字竖直上拉到招牌顶边，倒计时 1:49 左键直投。",
+          "t": "154.50",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-164-94.webp",
+          "overlay": "utility/dust2-plays/d2-164-94.svg",
+          "title": "出门视角",
+          "caption": "T 从 A 大门拉出的视角。",
+          "t": "164.94"
+        },
+        {
+          "src": "utility/dust2-plays/d2-166-52.webp",
+          "overlay": "utility/dust2-plays/d2-166-52.svg",
+          "title": "受闪效果",
+          "caption": "从门里直看 A 大会吃闪，队友可趁机过坑。",
+          "t": "166.52"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U007",
+    "origin": "自录",
+    "map": "M02",
+    "name": "A 大隔断烟 · 黑豹烟",
+    "from": "过点",
+    "position": "A 坡外角",
+    "to": "A大",
+    "type": "烟",
+    "side": "CT",
+    "tags": [
+      "默认控图",
+      "基础必会"
+    ],
+    "action": "站定左键直投",
+    "alias": "黑豹烟 A大隔断烟 A大烟",
+    "effect": "横向隔开 A 大长街，拖慢抢大后往包点推进的节奏。",
+    "when": "需要拖住 A 大进攻、给队友争取回防时间时给。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-197.webp",
+          "overlay": "utility/dust2-plays/d2-197.svg",
+          "title": "找矮墙",
+          "caption": "从 A 坡找斜坡边凸出的矮墙外角。",
+          "t": "197.00"
+        },
+        {
+          "src": "utility/dust2-plays/d2-199-73.webp",
+          "overlay": "utility/dust2-plays/d2-199-73.svg",
+          "title": "贴住坡角",
+          "caption": "贴紧墙角根部，面向药店所在的街道。",
+          "t": "199.73"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-210-77.webp",
+          "overlay": "utility/dust2-plays/d2-210-77.svg",
+          "title": "楼间收口",
+          "caption": "瞄远处两段墙面向中间收窄的缺口，站稳左键直投。",
+          "t": "210.77",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-219.webp",
+          "overlay": "utility/dust2-plays/d2-219.svg",
+          "title": "隔断长街",
+          "caption": "从过点看，烟横在 A 大长街中间。",
+          "t": "219.00"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U008",
+    "origin": "自录",
+    "map": "M02",
+    "name": "A 大门封口烟",
+    "from": "过点",
+    "position": "A 坡内角",
+    "to": "A大门",
+    "type": "烟",
+    "side": "CT",
+    "tags": [
+      "组合道具",
+      "默认控图"
+    ],
+    "action": "原地左键跳投",
+    "alias": "A门烟 大门烟 抢A大烟",
+    "effect": "烟在 A 大门外口展开，阻挡门内的视线。",
+    "when": "前身位去抢 A 大时，后身位帮封门。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-198-3.webp",
+          "overlay": "utility/dust2-plays/d2-198-3.svg",
+          "title": "找内角",
+          "caption": "在 A 坡找矮墙和左侧墙面相接的内角。",
+          "t": "198.30"
+        },
+        {
+          "src": "utility/dust2-plays/d2-250-72.webp",
+          "overlay": "utility/dust2-plays/d2-250-72.svg",
+          "title": "抵到头",
+          "caption": "往里走到底，两面墙都贴紧。",
+          "t": "250.72"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-255-76.webp",
+          "overlay": "utility/dust2-plays/d2-255-76.svg",
+          "title": "房檐右端",
+          "caption": "瞄横向房檐最右端与白墙的夹角，原地左键跳投。",
+          "t": "255.76",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-245-4.webp",
+          "overlay": "utility/dust2-plays/d2-245-4.svg",
+          "title": "门口起烟",
+          "caption": "从 A 大看，烟在门口开始展开。",
+          "t": "245.40"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U009",
+    "origin": "自录",
+    "map": "M02",
+    "name": "夹 B 警家烟",
+    "from": "中门",
+    "position": "沙地木托盘",
+    "to": "警家",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "蹲姿左键跳投",
+    "alias": "夹B烟 沙地警家烟 中门警家烟",
+    "effect": "封警家通道口，切断警家和沙地之间的枪线。",
+    "when": "沙地和 B 二楼夹 B 时，先等队友看住中门和 B 方向，再贴托盘给烟。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-278-9.webp",
+          "overlay": "utility/dust2-plays/d2-278-9.svg",
+          "title": "过中门",
+          "caption": "从中门到沙地，找靠墙斜放的木托盘。",
+          "t": "278.90"
+        },
+        {
+          "src": "utility/dust2-plays/d2-281-58.webp",
+          "overlay": "utility/dust2-plays/d2-281-58.svg",
+          "title": "贴右角",
+          "caption": "贴住木托盘和墙之间的右侧夹角，蹲下。",
+          "t": "281.58"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-295-67.webp",
+          "overlay": "utility/dust2-plays/d2-295-67.svg",
+          "title": "与钉子齐平",
+          "caption": "看两颗钉子在同一高度的木板，瞄这块板右边缘与钉子齐平处，蹲姿左键跳投。",
+          "t": "295.67",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-303.webp",
+          "overlay": "utility/dust2-plays/d2-303.svg",
+          "title": "警家封口",
+          "caption": "从沙地看，烟把警家通道封住。",
+          "t": "303.00"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U010",
+    "origin": "自录",
+    "map": "M02",
+    "name": "B 通封 B 门烟",
+    "from": "B通",
+    "position": "B 通出口石柱",
+    "to": "B门",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "组合道具"
+    ],
+    "action": "站定左键直投",
+    "alias": "B门烟 速提B rushB 一烟两闪",
+    "effect": "封住 B 门，减少 B 通出点时暴露的枪线。",
+    "when": "提速打 B 时后点先给烟，再退回墙角给两颗 B 通出口闪。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-355-91.webp",
+          "overlay": "utility/dust2-plays/d2-355-91.svg",
+          "title": "贴石柱",
+          "caption": "在 B 通找靠近出口的石柱，贴住柱边。",
+          "t": "355.91"
+        },
+        {
+          "src": "utility/dust2-plays/d2-360-66.webp",
+          "overlay": "utility/dust2-plays/d2-360-66.svg",
+          "title": "露半身",
+          "caption": "面向出口，微调到右边墙体大约挡住半个身位。",
+          "t": "360.66"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-373-9.webp",
+          "overlay": "utility/dust2-plays/d2-373-9.svg",
+          "title": "认木条",
+          "caption": "先找顶棚缺口左边伸出来的短木条，记住右端。",
+          "t": "373.90",
+          "lens": true
+        },
+        {
+          "src": "utility/dust2-plays/d2-380-52.webp",
+          "overlay": "utility/dust2-plays/d2-380-52.svg",
+          "title": "左一格下端",
+          "caption": "开投掷长准星，用左边 −1x 刻度的下端对住小木条末端，左键直投。",
+          "t": "380.52"
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-350-77.webp",
+          "overlay": "utility/dust2-plays/d2-350-77.svg",
+          "title": "封住 B 门",
+          "caption": "从包点看，烟落进 B 门。",
+          "t": "350.77"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U011",
+    "origin": "自录",
+    "map": "M02",
+    "name": "B 通出口闪",
+    "from": "B通",
+    "position": "B 通后撤墙角",
+    "to": "B包点",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "组合道具",
+      "爆弹进点"
+    ],
+    "action": "原地左键跳投",
+    "alias": "B通闪 B点闪 速提B rushB 一烟两闪",
+    "effect": "干扰正面架 B 通的防守。车位有遮挡，出点仍要清车。",
+    "when": "B 门烟给完，退一步到这处墙角，和前点报闪，同一位置连给两颗。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-385-32.webp",
+          "overlay": "utility/dust2-plays/d2-385-32.svg",
+          "title": "退回墙角",
+          "caption": "给完 B 门烟，退回旁边的墙角。",
+          "t": "385.32"
+        },
+        {
+          "src": "utility/dust2-plays/d2-387-68.webp",
+          "overlay": "utility/dust2-plays/d2-387-68.svg",
+          "title": "贴紧",
+          "caption": "贴住墙根内角，转身朝 B 通出口上方看。",
+          "t": "387.68"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-397-71.webp",
+          "overlay": "utility/dust2-plays/d2-397-71.svg",
+          "title": "光带左端",
+          "caption": "看出口拱门上方的明暗交界，瞄细长亮带最左端，原地左键跳投。",
+          "t": "397.71",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-409.webp",
+          "overlay": "utility/dust2-plays/d2-409.svg",
+          "title": "正面视角",
+          "caption": "正对 B 通方向时的受闪效果。",
+          "t": "409.00"
+        },
+        {
+          "src": "utility/dust2-plays/d2-412-38.webp",
+          "overlay": "utility/dust2-plays/d2-412-38.svg",
+          "title": "注意车位",
+          "caption": "车位有遮挡，第一身位出 B 通别漏搜。",
+          "t": "412.38"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U012",
+    "origin": "自录",
+    "map": "M02",
+    "name": "A 小过点烟 · 铁门",
+    "from": "A小",
+    "position": "A 小铁栅门",
+    "to": "A包点",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "基础必会"
+    ],
+    "action": "站定左键直投",
+    "alias": "A小过点烟 小道烟 平台烟",
+    "effect": "烟在 A 小过点一侧形成遮挡，方便沿烟边进入平台。",
+    "when": "上 A 小想过到包点时给，等烟铺开再走。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-480-72.webp",
+          "overlay": "utility/dust2-plays/d2-480-72.svg",
+          "title": "找铁门",
+          "caption": "楼梯右手边找到白色双开铁栅门。",
+          "t": "480.72"
+        },
+        {
+          "src": "utility/dust2-plays/d2-482-5.webp",
+          "overlay": "utility/dust2-plays/d2-482-5.svg",
+          "title": "顶门缝",
+          "caption": "对正中间两根门柱，向前抵住。",
+          "t": "482.50"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-486-44.webp",
+          "overlay": "utility/dust2-plays/d2-486-44.svg",
+          "title": "三角中心",
+          "caption": "看黄墙上伸出的木梁和斜墙沿，瞄下面三角区域的中心，左键直投。",
+          "t": "486.44",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-493-91.webp",
+          "overlay": "utility/dust2-plays/d2-493-91.svg",
+          "title": "沿烟边过",
+          "caption": "从 A 小看，烟在右手边展开，留意左侧近点。",
+          "t": "493.91"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U013",
+    "origin": "自录",
+    "map": "M02",
+    "name": "A 小过点烟 · 电线",
+    "from": "A小",
+    "position": "A 小卷帘门边",
+    "to": "A包点",
+    "type": "烟",
+    "side": "T",
+    "tags": [
+      "爆弹进点"
+    ],
+    "action": "站定左键直投",
+    "alias": "A小过点烟 小道烟 电线烟 平台烟",
+    "effect": "挡住 A 小过点的视线。落烟偏浅时，烟边会留出枪线。",
+    "when": "从卷帘门旁给的另一种过点烟。先看烟边再过，瞄得偏低容易浅。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-500-45.webp",
+          "overlay": "utility/dust2-plays/d2-500-45.svg",
+          "title": "找墙角",
+          "caption": "找卷帘门侧边和浅色墙柱相接的角。",
+          "t": "500.45"
+        },
+        {
+          "src": "utility/dust2-plays/d2-532-37.webp",
+          "overlay": "utility/dust2-plays/d2-532-37.svg",
+          "title": "贴紧墙柱",
+          "caption": "抵住墙柱与黄墙交界处，转向楼梯上方的远楼。",
+          "t": "532.37"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-544-93.webp",
+          "overlay": "utility/dust2-plays/d2-544-93.svg",
+          "title": "找电线",
+          "caption": "顺电线看向远处绿窗，取靠右的拱窗中心作参照。",
+          "t": "544.93",
+          "lens": true
+        },
+        {
+          "src": "utility/dust2-plays/d2-547-85.webp",
+          "overlay": "utility/dust2-plays/d2-547-85.svg",
+          "title": "取中间",
+          "caption": "瞄电线与拱窗中心之间的中点，站定左键直投。不要往下压。",
+          "t": "547.85",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-555-38.webp",
+          "overlay": "utility/dust2-plays/d2-555-38.svg",
+          "title": "看烟边",
+          "caption": "烟落在 A 小过点，过之前检查靠箱这一侧的缝隙。",
+          "t": "555.38"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 1,
+      "effect": 0
+    }
+  },
+  {
+    "id": "M02U014",
+    "origin": "自录",
+    "map": "M02",
+    "name": "A 小世界闪",
+    "from": "A小",
+    "position": "卷帘门旁三爪痕",
+    "to": "A大",
+    "type": "闪",
+    "side": "T",
+    "tags": [
+      "爆弹进点",
+      "组合道具"
+    ],
+    "action": "原地左键跳投",
+    "alias": "世界闪 Jame闪 A小闪 蓝车闪 A大闪",
+    "effect": "从 A 小给 A 大和蓝车方向的高闪，帮队友拉开枪线。",
+    "when": "A 小往平台推进、需要干扰 A 大和蓝车时给，先报闪。",
+    "images": {
+      "stand": [
+        {
+          "src": "utility/dust2-plays/d2-563-89.webp",
+          "overlay": "utility/dust2-plays/d2-563-89.svg",
+          "title": "看黄墙",
+          "caption": "看卷帘门右边黄墙上的三道竖爪痕。",
+          "t": "563.89"
+        },
+        {
+          "src": "utility/dust2-plays/d2-564-19.webp",
+          "overlay": "utility/dust2-plays/d2-564-19.svg",
+          "title": "贴爪痕",
+          "caption": "正对三道爪痕，向前顶住墙面，转身找白楼。",
+          "t": "564.19"
+        }
+      ],
+      "aim": [
+        {
+          "src": "utility/dust2-plays/d2-578-34.webp",
+          "overlay": "utility/dust2-plays/d2-578-34.svg",
+          "title": "窗户右上角",
+          "caption": "看雨棚左边白楼上带绿栏杆的窗户，瞄窗框右上角，原地左键跳投。",
+          "t": "578.34",
+          "lens": true
+        }
+      ],
+      "effect": [
+        {
+          "src": "utility/dust2-plays/d2-579-53.webp",
+          "overlay": "utility/dust2-plays/d2-579-53.svg",
+          "title": "看飞行方向",
+          "caption": "看左下角练习视窗，闪朝 A 大和蓝车方向飞出。录屏没有对方视角。",
+          "t": "579.53"
+        }
+      ]
+    },
+    "defaults": {
+      "stand": 1,
+      "aim": 0,
+      "effect": 0
+    }
   }
 ]

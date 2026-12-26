@@ -47,7 +47,10 @@ import tools from "./content/utilities.json";
 import plans from "./content/tactics.json";
 type Utility = (typeof tools)[number];
 type Plan = (typeof plans)[number];
-type Gear = Plan["roles"][number]["gear"][number];
+type Gear = string | { type: string; name: string };
+type Role = Plan["roles"][number];
+const extraGear = (r: Role): Gear[] =>
+  ("optionalGear" in r && r.optionalGear) || [];
 const gearInfo = (entry: Gear) =>
   typeof entry === "string" ? getU(entry) : entry;
 const icons: Record<string, IconNode> = {
@@ -204,7 +207,11 @@ const sides = [
   ["T", "T"],
   ["CT", "CT"],
 ];
-const mapOptions = [["", "全部地图"], ...maps.map((m) => [m.code, m.name])];
+const matchMaps = maps.filter((m) => all.some((x) => x.map === m.code));
+const mapOptions = [
+  ["", "全部地图"],
+  ...matchMaps.map((m) => [m.code, m.name]),
+];
 function setup() {
   return (
     title(
@@ -212,7 +219,7 @@ function setup() {
       btn("reset", ic("RotateCcw", 15) + "重置", "muted push"),
       "MATCH SETUP",
     ) +
-    `<div class="setup">${maps.map((m) => btn("map:" + m.code, `<img class="scene" src="${photo(m.code, m.cover)}" alt=""/><span class="mapnum">${m.code}</span><span class="tick">${ctx.map === m.code ? ic("Check", 16) : ""}</span><span class="mapcaption"><img src="${photo(m.code, "badge")}" alt=""><span><strong>${m.name.toUpperCase()}</strong>${m.cn}</span></span>`, "mapcard " + (ctx.map === m.code ? "picked" : ""))).join("")}
+    `<div class="setup">${matchMaps.map((m) => btn("map:" + m.code, `<img class="scene" src="${photo(m.code, m.cover)}" alt=""/><span class="mapnum">${m.code}</span><span class="tick">${ctx.map === m.code ? ic("Check", 16) : ""}</span><span class="mapcaption"><img src="${photo(m.code, "badge")}" alt=""><span><strong>${m.name.toUpperCase()}</strong>${m.cn}</span></span>`, "mapcard " + (ctx.map === m.code ? "picked" : ""))).join("")}
  <div class="options"><div><h4>${ic("Users", 17)}组排人数</h4>${segment("count", counts, ctx.count)}</div>
  <div><h4>${ic("Shield", 17)}阵营</h4>${segment("side", sides, ctx.side)}</div></div></div>`
   );
@@ -242,19 +249,25 @@ const team = (s: string) => `<b class="team ${s}">${s}</b>`;
 function ucard(u: Utility) {
   return `<article class="ucard">${btn("open:" + u.id, `<div class="preview"><img src="${base + u.images.aim[u.defaults.aim].src}" alt=""/>${badge(u.type)}</div><div class="caption"><h3>${u.name}</h3><div>${team(u.side)}${mapOf(u.map).name}<i></i>${u.position}</div></div>`, "full")}${star(u.id)}</article>`;
 }
-const kit = (p: Plan) =>
+const countKit = (entries: Gear[]) =>
   Object.keys(types)
     .map((k) => {
-      const n = p.roles
-        .flatMap<Gear>((r) => r.gear)
-        .filter((id) => gearInfo(id).type === k).length;
-      return n ? `<span>${badge(k)} × ${n}</span>` : "";
+      const n = entries.filter((id) => gearInfo(id).type === k).length;
+      return n ? `<span>${badge(k)} ×${n}</span>` : "";
     })
     .join("");
+function kit(p: Plan) {
+  const required = countKit(p.roles.flatMap<Gear>((r) => r.gear));
+  const extra = countKit(p.roles.flatMap(extraGear));
+  return (
+    required +
+    (extra ? `<span class="extra-kit"><small>加配</small>${extra}</span>` : "")
+  );
+}
 function tcard(p: Plan, detail = false) {
   return `<article class="tcard">${btn("open:" + p.id, `<span class="number">${p.no}</span><span class="tinfo"><h3>${p.name}</h3><span class="meta">${team(p.side)}${mapOf(p.map).name}<i></i>${p.roles.length} 人<i></i>${p.eco}</span></span>${detail ? "" : ic("ChevronRight", 18)}${detail ? `<div class="supplies">${kit(p)}</div><p>${p.when}</p>` : ""}`, "full")}${detail ? star(p.id) : ""}</article>`;
 }
-const relevant = (x: Utility | Plan) =>
+const relevant = (x: { map: string; side: string }) =>
   (!ctx.map || x.map === ctx.map) && (!ctx.side || x.side === ctx.side);
 function eligible() {
   return plans
@@ -405,11 +418,14 @@ function tacticsPage() {
 const locate = (map: string, name: string) =>
   mapOf(map).points.find((x) => x[0] === name)!;
 function mapPage() {
-  const m = mapOf(localMap || ctx.map);
+  const selected = mapOf(localMap || ctx.map);
+  const m = page === "spots" && !selected.spots.length ? maps[0] : selected;
   const pt = locate(m.code, point) || m.points.find((p) => p[0] === "A包点")!;
   const bar = segment(
     "local",
-    maps.map((m) => [m.code, m.name + " · " + m.cn]),
+    maps
+      .filter((m) => m.spots.length)
+      .map((m) => [m.code, m.name + " · " + m.cn]),
     m.code,
   );
   if (page === "spots")
@@ -418,11 +434,32 @@ function mapPage() {
       bar +
       `<div class="spots">${m.spots.map(([name, sub, text]) => `<article><img src="${photo(m.code, locate(m.code, name)[4])}" alt=""/><div><h3>${name} · ${sub}</h3><p>${text}</p>${btn("point:" + m.code + ":" + name, "地图定位" + ic("ArrowUpRight", 16), "link")}</div></article>`).join("")}</div>`
     );
+  const lower = pt[5] === "lower";
+  const layer = lower ? "lower" : "radar";
+  const visible = m.points.filter((p) => (p[5] === "lower") === lower);
+  const levels = m.points.some((p) => p[5] === "lower")
+    ? segment(
+        "floor",
+        [
+          ["radar", "上层 · A"],
+          ["lower", "下层 · B"],
+        ],
+        layer,
+      )
+    : "";
+  const markers = visible
+    .map(([name, , x, y]) => {
+      const left = lower ? Number(x) * 1.75 - 52 : x;
+      const top = lower ? Number(y) * 1.75 - 44 : y;
+      return `<button data-a="loc:${name}" aria-pressed="${name === pt[0]}" class="locator ${name === pt[0] ? "focus" : ""}" style="left:${left}%;top:${top}%">${name}</button>`;
+    })
+    .join("");
   return (
     title("地图报点", "", "CALLOUTS") +
-    bar +
-    `<div class="mapview"><div class="radar"><img src="${photo(m.code, "radar")}" alt="${m.name} 雷达图">${m.points.map(([name, , x, y]) => `<button data-a="loc:${name}" class="locator ${name === pt[0] ? "focus" : ""}" style="left:${x}%;top:${y}%">${name}</button>`).join("")}</div>
- <section><h2>${pt[0]} <small>${pt[1]}</small></h2><img class="region" src="${photo(m.code, pt[4])}" alt="区域示例"><h4>相关道具</h4>${toolLinks(tools.filter((x) => x.map === m.code && (x.from === pt[0] || x.to === pt[0]))) || empty("该点位暂未收录道具")}</section></div>`
+    `<div class="map-switch">${maps.map((x) => `<a href="#maps/${x.code}" ${m.code === x.code ? 'aria-current="page"' : ""}><strong>${x.cn}</strong><small>${x.name}</small></a>`).join("")}</div>
+    <div class="mapview"><div>${levels}<div class="radar ${m.key} ${lower ? "lower" : ""}"><img src="${photo(m.code, layer)}" alt="${m.name} ${lower ? "下层" : levels ? "上层" : ""}雷达图">${markers}</div></div>
+    <section><h2>${pt[0]} <small>${pt[1]}</small></h2><img class="region" src="${photo(m.code, pt[4])}" alt="${m.cn}区域参考图">
+    ${matchMaps.includes(m) ? `<h4>相关道具</h4>${toolLinks(tools.filter((x) => x.map === m.code && (x.from === pt[0] || x.to === pt[0]))) || empty("该点位暂未收录道具")}` : `<h4>${m.cn} · ${lower ? "下层" : levels ? "上层" : "全部报点"}</h4><div class="chips">${visible.map(([name]) => btn("loc:" + name, String(name), "pill " + (name === pt[0] ? "on" : ""))).join("")}</div>`}</section></div>`
   );
 }
 const toolLinks = (arr: Utility[]) =>
@@ -446,19 +483,28 @@ function collection(ids: string[]) {
 function searchResults() {
   const ts = matchPlan(q),
     us = matchTools(q);
-  const pts = maps
-    .filter((m) => !ctx.map || ctx.map === m.code)
-    .flatMap((m) =>
-      m.points
-        .filter((p) => norm(p[0] + " " + p[1]).includes(norm(q)))
-        .map((p) =>
-          btn(
-            "point:" + m.code + ":" + p[0],
-            m.name + " · " + p[0] + " " + p[1] + ic("ArrowUpRight", 16),
-            "pill",
-          ),
+  const pts = maps.flatMap((m) =>
+    m.points
+      .filter(
+        (p) =>
+          ((!ctx.map || ctx.map === m.code) &&
+            norm(p[0] + " " + p[1]).includes(norm(q))) ||
+          [m.name, m.cn, m.code, ...m.alias.split(" ")].some((prefix) => {
+            const term = norm(q);
+            return (
+              term.startsWith(norm(prefix)) &&
+              norm(p[0] + " " + p[1]).includes(term.slice(norm(prefix).length))
+            );
+          }),
+      )
+      .map((p) =>
+        btn(
+          "point:" + m.code + ":" + p[0],
+          m.name + " · " + p[0] + " " + p[1] + ic("ArrowUpRight", 16),
+          "pill",
         ),
-    );
+      ),
+  );
   return (
     title(
       "搜索结果",
@@ -588,7 +634,7 @@ function samePosition(u: Utility) {
 function utilityDetail(u: Utility, view: string) {
   const startTab = photoTabs.find(([tab]) => tab === view)?.[0] ?? "aim";
   const related = plans.filter((p) =>
-    p.roles.some((r) => r.gear.some((g) => g === u.id)),
+    p.roles.some((r) => [...r.gear, ...extraGear(r)].some((g) => g === u.id)),
   );
   return `<div class="route utility-route">${badge(u.type)}${team(u.side)}${u.position} ${ic("ArrowRight", 15)} ${u.to}<b class="push">${u.action}</b></div>
     ${samePosition(u)}
@@ -597,30 +643,55 @@ function utilityDetail(u: Utility, view: string) {
     ${related.length ? "<h4>相关战术</h4>" + stack(related) : ""}
     ${u.source ? `<p class="credit">画面与投法来自 <a href="${u.source.url}" target="_blank" rel="noreferrer">${u.source.title} ${ic("ArrowUpRight", 14)}</a>，标注由 ROUNDKIT 整理。</p>` : ""}</div>`;
 }
+function groupedGear(r: Role) {
+  const list: Gear[] = [...r.gear, ...extraGear(r)];
+  return [...new Set(list)].map((id) => {
+    const count = list.filter((entry) => entry === id).length;
+    const name = gearInfo(id).name + (count > 1 ? " ×" + count : "");
+    return { id, name, extra: !r.gear.some((entry) => id === entry) };
+  });
+}
+function personalGear(r: Role) {
+  return groupedGear(r)
+    .map(({ id, name, extra }, i) => {
+      if (typeof id !== "string")
+        return `<div class="pendingGear">${badge(id.type)} ${name}<small>教学待补</small></div>`;
+      const u = getU(id);
+      return `<details ${i ? "" : "open"}><summary>${badge(u.type)}<span>${extra ? "加配 · " : ""}${name}</span><span class="push">${u.action}</span>${ic("ChevronDown", 16)}</summary>${gallery(u)}${btn("open:" + id, "完整道具教学 " + ic("ArrowUpRight", 15), "link")}</details>`;
+    })
+    .join("");
+}
+function roleLine(r: Role, i: number) {
+  const gear = groupedGear(r).map(
+    ({ name, extra }) => (extra ? "加配 " : "") + name,
+  );
+  return btn(
+    "role:" + (i + 1),
+    `<span class="idx">0${i + 1}</span><span><b>${r.title} · ${r.spawn}</b><small>${[r.gun, ...gear].join(" / ")}</small></span>${ic("ChevronRight", 16)}`,
+    "roleline",
+  );
+}
 function planDetail(p: Plan, role: number) {
   const person = p.roles[role - 1];
-  return `<div class="route">${team(p.side)}${p.roles.length} 人 · ${p.eco}<span class="supplies push">${kit(p)}</span></div>
- ${segment("role", [["0", "全队"], ...p.roles.map((_, i) => [String(i + 1), i + 1 + " 号"])], person ? String(role) : "0")}
- <div id="roles">${
-   person
-     ? `<section class="personal"><h3>${role} 号 · ${person.title}</h3><p>${person.spawn}　/　${person.gun}</p><b>${person.job}</b>
- ${
-   person.gear
-     .map((id, i) => {
-       if (typeof id !== "string")
-         return `<div class="pendingGear">${badge(id.type)} ${id.name}<small>教学待补</small></div>`;
-       let u = getU(id);
-       return `<details ${i ? "" : "open"}><summary>${badge(u.type)}${u.name}<span class="push">${u.action}</span>${ic("ChevronDown", 16)}</summary>${gallery(u)}${btn("open:" + id, "完整道具教学 " + ic("ArrowUpRight", 15), "link")}</details>`;
-     })
-     .join("") || "<p>无需指定道具，按经济补充。</p>"
- }</section>`
-     : `<div class="notes"><h4>适合什么时候 call</h4><p>${p.when}</p></div>${p.roles.map((r, i) => btn("role:" + (i + 1), `<span class="idx">0${i + 1}</span><span><b>${r.title} · ${r.spawn}</b><small>${r.gun}　${r.gear.map((id) => gearInfo(id).name).join(" / ") || "无需指定道具"}</small></span>${ic("ChevronRight", 16)}`, "roleline")).join("")}`
- }
- <div class="notes"><h4>全队执行</h4>${p.steps.map((step, i) => `<p><em>0${i + 1}</em>${step}</p>`).join("")}<h4>临场调整</h4><p>${p.backup}</p></div></div>`;
+  const assignment = person
+    ? `<section class="personal"><h3>${role} 号 · ${person.title}</h3><p>${person.spawn}　/　${person.gun}</p><b>${person.job}</b>${personalGear(person)}</section>`
+    : `<div class="notes"><h4>适合什么时候 call</h4><p>${p.when}</p>${p.buy ? `<h4>开局购买</h4><p>${p.buy}</p>` : ""}</div>${p.roles.map(roleLine).join("")}`;
+  const route =
+    p.route
+      ?.map(
+        (f) => `<details><summary>${f.title}${ic("ChevronDown", 16)}</summary>
+    ${btn("zoom", `<div class="figure"><img src="${base + f.src}" alt="${f.title}"/><img class="annotation" src="${base + f.overlay}" alt=""/></div>${ic("Maximize2", 18)}`, "expand", "放大图片")}
+    <p>${f.caption}</p></details>`,
+      )
+      .join("") ?? "";
+  return `<div class="route plan-route">${team(p.side)}${p.roles.length} 人 · ${p.eco}<span class="supplies push">${kit(p)}</span></div>
+  ${segment("role", [["0", "全队"], ...p.roles.map((_, i) => [String(i + 1), i + 1 + " 号"])], person ? String(role) : "0")}
+  <div id="roles">${assignment}
+  <div class="notes"><h4>全队执行</h4>${p.steps.map((step, i) => `<p><em>0${i + 1}</em>${step}</p>`).join("")}<h4>临场调整</h4><p>${p.backup}</p>${route ? `<h4>路线与下包</h4>${route}` : ""}</div></div>`;
 }
 
 const cacheInfo = () =>
-  `<div class="notes"><h3>${cacheOK ? "两张地图已缓存" : "离线资源准备中"}</h3><p>本站会自动下载 Mirage 和 Dust II 的道具图片与页面。显示「离线就绪」后，可用当前浏览器断网重开。浏览器清理数据后需重新联网缓存。</p><p>${cacheState}</p>${btn("refresh", ic("RotateCcw") + "检查更新", "pill")}</div>`;
+  `<div class="notes"><h3>${cacheOK ? "地图与道具已缓存" : "离线资源准备中"}</h3><p>本站会自动下载 六张地图的报点图、道具教学和战术页面。显示「离线就绪」后，可用当前浏览器断网重开。浏览器清理数据后需重新联网缓存。</p><p>${cacheState}</p>${btn("refresh", ic("RotateCcw") + "检查更新", "pill")}</div>`;
 function openSheet(key: string, arg = "") {
   const item = all.find((x) => x.id === key);
   const title =
@@ -640,11 +711,11 @@ function openSheet(key: string, arg = "") {
     content =
       "roles" in item ? planDetail(item, +arg) : utilityDetail(item, arg);
   } else if (key === "quick") {
-    content = `<label class="search">${ic("Hash", 20)}<input id="code" inputmode="numeric" type="search" placeholder="输入短编号，如 11 或 311" aria-label="战术编号" autocomplete="off"></label><div id="quicklist">${stack(eligible())}</div>`;
+    content = `<label class="search">${ic("Hash", 20)}<input id="code" inputmode="numeric" type="search" placeholder="输入短编号，如 01 或 501" aria-label="战术编号" autocomplete="off"></label><div id="quicklist">${stack(eligible())}</div>`;
   } else if (key === "cache") content = cacheInfo();
   else
-    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>同站位道具可在详情里直接切换。现有战术为示例。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
-  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}${"roles" in item ? "　·　战术示例" : ""}</small>` : ""}<h2 tabindex="-1" autofocus>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
+    content = `<div class="notes"><h3>CS2 小队战术手册 · 第一版</h3><p>同站位道具可在详情里直接切换。点击地图卡选择，再点一次可取消。人数代表最低配合人数。短编号按本局筛选，完整编号可以跨地图查找。</p><p>收藏、最近查看及本局设置仅保存在当前浏览器。分享链接会带上战术编号和当前角色。</p><p>非官方玩家项目。Counter-Strike 2 场景、徽章和雷达素材归 Valve 所有，来自 <a href="https://github.com/MurkyYT/cs2-map-icons">MurkyYT/cs2-map-icons</a>。使用 Lucide 图标及 Barlow、JetBrains Mono 字体。</p></div>`;
+  sheet.innerHTML = `<div class="sheethead"><div>${item ? `<small>${mapOf(key).name}　/　${key}</small>` : ""}<h2 tabindex="-1" autofocus>${title}</h2></div>${item ? star(key) + btn("share", ic("Share2", 18), "icon", "复制链接") : ""}${btn("close", ic("X", 22), "icon", "关闭")}</div><div class="sheetbody">${content}</div>`;
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
   if (key === "quick") $("#code").focus();
@@ -655,6 +726,11 @@ function route() {
     ? target
     : "home";
   if (zoom.open) zoom.close();
+  if (next === "maps" && maps.some((m) => m.code === key)) {
+    localMap = key;
+    point = history.state?.callout || (arg === "lower" ? "B包点" : "");
+    q = "";
+  }
   if (page !== next) {
     page = next;
     q = "";
@@ -881,12 +957,17 @@ document.addEventListener("click", async (e) => {
     case "endsearch":
       q = "";
       break;
-    case "point":
-      point = name;
-      localMap = v;
-      q = "";
-      if (page === "maps") render();
-      else location.hash = "maps";
+    case "point": {
+      const floor = locate(v, name)?.[5] === "lower" ? "/lower" : "";
+      history.pushState({ callout: name }, "", "#maps/" + v + floor);
+      route();
+      return;
+    }
+    case "floor":
+      location.hash =
+        "maps/" +
+        mapOf(localMap || ctx.map).code +
+        (v === "lower" ? "/lower" : "");
       return;
     case "loc":
       point = v;
